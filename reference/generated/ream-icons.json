@@ -1,0 +1,551 @@
+{
+  "schemaVersion": 1,
+  "generatedFrom": "src/lib/uiSchemaData.ts",
+  "library": "lucide-react (ISC)",
+  "count": 88,
+  "colors": [
+    "default",
+    "muted",
+    "primary",
+    "accent",
+    "success",
+    "warning",
+    "danger"
+  ],
+  "sizes": [
+    "xs",
+    "sm",
+    "md",
+    "lg"
+  ],
+  "icons": [
+    {
+      "name": "plus",
+      "exportName": "Plus",
+      "label": "添加 / 加号",
+      "category": "通用操作"
+    },
+    {
+      "name": "minus",
+      "exportName": "Minus",
+      "label": "减少 / 减号",
+      "category": "通用操作"
+    },
+    {
+      "name": "x",
+      "exportName": "X",
+      "label": "关闭 / 取消",
+      "category": "通用操作"
+    },
+    {
+      "name": "check",
+      "exportName": "Check",
+      "label": "确认 / 勾选",
+      "category": "通用操作"
+    },
+    {
+      "name": "copy",
+      "exportName": "Copy",
+      "label": "复制",
+      "category": "通用操作"
+    },
+    {
+      "name": "clipboard",
+      "exportName": "Clipboard",
+      "label": "剪贴板",
+      "category": "通用操作"
+    },
+    {
+      "name": "trash-2",
+      "exportName": "Trash2",
+      "label": "删除",
+      "category": "通用操作"
+    },
+    {
+      "name": "pencil",
+      "exportName": "Pencil",
+      "label": "编辑",
+      "category": "通用操作"
+    },
+    {
+      "name": "save",
+      "exportName": "Save",
+      "label": "保存",
+      "category": "通用操作"
+    },
+    {
+      "name": "download",
+      "exportName": "Download",
+      "label": "下载 / 导入",
+      "category": "通用操作"
+    },
+    {
+      "name": "upload",
+      "exportName": "Upload",
+      "label": "上传 / 导出",
+      "category": "通用操作"
+    },
+    {
+      "name": "file",
+      "exportName": "File",
+      "label": "文件",
+      "category": "文件及目录"
+    },
+    {
+      "name": "folder",
+      "exportName": "Folder",
+      "label": "文件夹",
+      "category": "文件及目录"
+    },
+    {
+      "name": "folder-open",
+      "exportName": "FolderOpen",
+      "label": "打开的文件夹",
+      "category": "文件及目录"
+    },
+    {
+      "name": "file-text",
+      "exportName": "FileText",
+      "label": "文本文档",
+      "category": "文件及目录"
+    },
+    {
+      "name": "file-code",
+      "exportName": "FileCode",
+      "label": "代码文件",
+      "category": "文件及目录"
+    },
+    {
+      "name": "file-json",
+      "exportName": "FileJson",
+      "label": "JSON 文件",
+      "category": "文件及目录"
+    },
+    {
+      "name": "file-image",
+      "exportName": "FileImage",
+      "label": "图片文件",
+      "category": "文件及目录"
+    },
+    {
+      "name": "file-archive",
+      "exportName": "FileArchive",
+      "label": "压缩文件",
+      "category": "文件及目录"
+    },
+    {
+      "name": "files",
+      "exportName": "Files",
+      "label": "多个文件 / 目录",
+      "category": "文件及目录"
+    },
+    {
+      "name": "chevron-right",
+      "exportName": "ChevronRight",
+      "label": "向右",
+      "category": "导航"
+    },
+    {
+      "name": "chevron-down",
+      "exportName": "ChevronDown",
+      "label": "向下",
+      "category": "导航"
+    },
+    {
+      "name": "chevron-left",
+      "exportName": "ChevronLeft",
+      "label": "向左",
+      "category": "导航"
+    },
+    {
+      "name": "chevron-up",
+      "exportName": "ChevronUp",
+      "label": "向上",
+      "category": "导航"
+    },
+    {
+      "name": "arrow-left",
+      "exportName": "ArrowLeft",
+      "label": "左箭头",
+      "category": "导航"
+    },
+    {
+      "name": "arrow-right",
+      "exportName": "ArrowRight",
+      "label": "右箭头",
+      "category": "导航"
+    },
+    {
+      "name": "arrow-up",
+      "exportName": "ArrowUp",
+      "label": "上箭头",
+      "category": "导航"
+    },
+    {
+      "name": "arrow-down",
+      "exportName": "ArrowDown",
+      "label": "下箭头",
+      "category": "导航"
+    },
+    {
+      "name": "menu",
+      "exportName": "Menu",
+      "label": "菜单",
+      "category": "导航"
+    },
+    {
+      "name": "more-horizontal",
+      "exportName": "Ellipsis",
+      "label": "更多",
+      "category": "导航"
+    },
+    {
+      "name": "table",
+      "exportName": "Table",
+      "label": "表格",
+      "category": "数据"
+    },
+    {
+      "name": "chart-bar",
+      "exportName": "ChartBar",
+      "label": "柱状图",
+      "category": "数据"
+    },
+    {
+      "name": "chart-line",
+      "exportName": "ChartLine",
+      "label": "折线图",
+      "category": "数据"
+    },
+    {
+      "name": "chart-pie",
+      "exportName": "ChartPie",
+      "label": "饼图",
+      "category": "数据"
+    },
+    {
+      "name": "database",
+      "exportName": "Database",
+      "label": "数据库",
+      "category": "数据"
+    },
+    {
+      "name": "list",
+      "exportName": "List",
+      "label": "列表",
+      "category": "数据"
+    },
+    {
+      "name": "list-checks",
+      "exportName": "ListChecks",
+      "label": "检查清单",
+      "category": "数据"
+    },
+    {
+      "name": "grid-2x2",
+      "exportName": "Grid2x2",
+      "label": "网格",
+      "category": "数据"
+    },
+    {
+      "name": "info",
+      "exportName": "Info",
+      "label": "信息",
+      "category": "状态"
+    },
+    {
+      "name": "circle-check",
+      "exportName": "CircleCheck",
+      "label": "成功 / 已通过",
+      "category": "状态"
+    },
+    {
+      "name": "circle-alert",
+      "exportName": "CircleAlert",
+      "label": "警告 / 注意",
+      "category": "状态"
+    },
+    {
+      "name": "triangle-alert",
+      "exportName": "TriangleAlert",
+      "label": "危险警告",
+      "category": "状态"
+    },
+    {
+      "name": "circle-x",
+      "exportName": "CircleX",
+      "label": "失败 / 错误",
+      "category": "状态"
+    },
+    {
+      "name": "loader-circle",
+      "exportName": "LoaderCircle",
+      "label": "加载中",
+      "category": "状态"
+    },
+    {
+      "name": "lock",
+      "exportName": "Lock",
+      "label": "锁定",
+      "category": "状态"
+    },
+    {
+      "name": "unlock",
+      "exportName": "Unlock",
+      "label": "解锁",
+      "category": "状态"
+    },
+    {
+      "name": "play",
+      "exportName": "Play",
+      "label": "播放 / 开始",
+      "category": "播放与时间"
+    },
+    {
+      "name": "pause",
+      "exportName": "Pause",
+      "label": "暂停",
+      "category": "播放与时间"
+    },
+    {
+      "name": "square",
+      "exportName": "Square",
+      "label": "停止",
+      "category": "播放与时间"
+    },
+    {
+      "name": "rotate-ccw",
+      "exportName": "RotateCcw",
+      "label": "重置 / 撤销",
+      "category": "播放与时间"
+    },
+    {
+      "name": "refresh-cw",
+      "exportName": "RefreshCw",
+      "label": "刷新 / 重载",
+      "category": "播放与时间"
+    },
+    {
+      "name": "timer",
+      "exportName": "Timer",
+      "label": "定时器",
+      "category": "播放与时间"
+    },
+    {
+      "name": "clock",
+      "exportName": "Clock",
+      "label": "时钟",
+      "category": "播放与时间"
+    },
+    {
+      "name": "search",
+      "exportName": "Search",
+      "label": "搜索",
+      "category": "工具"
+    },
+    {
+      "name": "filter",
+      "exportName": "Filter",
+      "label": "筛选",
+      "category": "工具"
+    },
+    {
+      "name": "settings",
+      "exportName": "Settings",
+      "label": "设置",
+      "category": "工具"
+    },
+    {
+      "name": "sliders-horizontal",
+      "exportName": "SlidersHorizontal",
+      "label": "参数调节",
+      "category": "工具"
+    },
+    {
+      "name": "maximize",
+      "exportName": "Maximize",
+      "label": "最大化 / 展开",
+      "category": "工具"
+    },
+    {
+      "name": "minimize",
+      "exportName": "Minimize",
+      "label": "最小化 / 收起",
+      "category": "工具"
+    },
+    {
+      "name": "link",
+      "exportName": "Link",
+      "label": "链接",
+      "category": "工具"
+    },
+    {
+      "name": "external-link",
+      "exportName": "ExternalLink",
+      "label": "外部链接",
+      "category": "工具"
+    },
+    {
+      "name": "book-open",
+      "exportName": "BookOpen",
+      "label": "阅读 / 教材",
+      "category": "教学与开发"
+    },
+    {
+      "name": "graduation-cap",
+      "exportName": "GraduationCap",
+      "label": "学习 / 课程",
+      "category": "教学与开发"
+    },
+    {
+      "name": "lightbulb",
+      "exportName": "Lightbulb",
+      "label": "提示 / 要点",
+      "category": "教学与开发"
+    },
+    {
+      "name": "code",
+      "exportName": "Code",
+      "label": "代码",
+      "category": "教学与开发"
+    },
+    {
+      "name": "terminal",
+      "exportName": "Terminal",
+      "label": "终端",
+      "category": "教学与开发"
+    },
+    {
+      "name": "cpu",
+      "exportName": "Cpu",
+      "label": "处理器 / MCU",
+      "category": "教学与开发"
+    },
+    {
+      "name": "circuit-board",
+      "exportName": "CircuitBoard",
+      "label": "电路板",
+      "category": "教学与开发"
+    },
+    {
+      "name": "bug",
+      "exportName": "Bug",
+      "label": "调试 / 问题",
+      "category": "教学与开发"
+    },
+    {
+      "name": "git-branch",
+      "exportName": "GitBranch",
+      "label": "分支",
+      "category": "教学与开发"
+    },
+    {
+      "name": "binary",
+      "exportName": "Binary",
+      "label": "二进制 / 数据",
+      "category": "教学与开发"
+    },
+    {
+      "name": "wifi",
+      "exportName": "Wifi",
+      "label": "Wi-Fi / 无线",
+      "category": "通信及硬件"
+    },
+    {
+      "name": "radio",
+      "exportName": "Radio",
+      "label": "射频 / 接收",
+      "category": "通信及硬件"
+    },
+    {
+      "name": "network",
+      "exportName": "Network",
+      "label": "网络",
+      "category": "通信及硬件"
+    },
+    {
+      "name": "usb",
+      "exportName": "Usb",
+      "label": "USB",
+      "category": "通信及硬件"
+    },
+    {
+      "name": "plug",
+      "exportName": "Plug",
+      "label": "插头 / 连接",
+      "category": "通信及硬件"
+    },
+    {
+      "name": "zap",
+      "exportName": "Zap",
+      "label": "电源 / 电平",
+      "category": "通信及硬件"
+    },
+    {
+      "name": "thermometer",
+      "exportName": "Thermometer",
+      "label": "温度 / 传感器",
+      "category": "通信及硬件"
+    },
+    {
+      "name": "power",
+      "exportName": "Power",
+      "label": "电源开关",
+      "category": "通信及硬件"
+    },
+    {
+      "name": "toggle-left",
+      "exportName": "ToggleLeft",
+      "label": "开关（左）",
+      "category": "通信及硬件"
+    },
+    {
+      "name": "toggle-right",
+      "exportName": "ToggleRight",
+      "label": "开关（右）",
+      "category": "通信及硬件"
+    },
+    {
+      "name": "sun",
+      "exportName": "Sun",
+      "label": "亮色 / 太阳",
+      "category": "方向和主题"
+    },
+    {
+      "name": "moon",
+      "exportName": "Moon",
+      "label": "暗色 / 月亮",
+      "category": "方向和主题"
+    },
+    {
+      "name": "monitor",
+      "exportName": "Monitor",
+      "label": "跟随系统 / 屏幕",
+      "category": "方向和主题"
+    },
+    {
+      "name": "eye",
+      "exportName": "Eye",
+      "label": "显示 / 查看",
+      "category": "方向和主题"
+    },
+    {
+      "name": "eye-off",
+      "exportName": "EyeOff",
+      "label": "隐藏",
+      "category": "方向和主题"
+    },
+    {
+      "name": "panel-left",
+      "exportName": "PanelLeft",
+      "label": "左侧栏",
+      "category": "方向和主题"
+    },
+    {
+      "name": "panel-right",
+      "exportName": "PanelRight",
+      "label": "右侧栏",
+      "category": "方向和主题"
+    }
+  ]
+}

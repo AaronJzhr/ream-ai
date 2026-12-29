@@ -1,0 +1,5 @@
+# SVG 指针事件、拖拽、缩放与平移 · v0.13.0
+
+> 从同版本官方技术说明自动分模块。主入口：[AI.md](../AI.md)。运行时以实际校验器为准。
+
+- 图形交互（v0.13）：`onHover` / `onHoverOut`（指针移入/移出执行白名单动作，支持 when/if/batch/clock）；`drag` 兼容旧单轴 `{ "state": "pos", "axis": "x", "min": 10, "max": 240, "step": 1, "speed": 1 }`，新增 XY 双轴 `{ "axis": "xy", "xState": "x", "yState": "y", "xMin": 0, "xMax": 200, "yMin": 0, "yMax": 120, "xStep": 1, "yStep": 1, "speed": 1, "mode": "delta" | "absolute" }`；`mode:"delta"`（默认）按指针 SVG 局部坐标相对起点的位移 × speed 累加并取整/夹边界，`mode:"absolute"` 直接把指针局部坐标取整/夹边界写入状态（absolute 禁止写 speed）；坐标统一用 `getScreenCTM()` 逆矩阵换算，缩放/平移后仍准确，pointerup/cancel/blur/卸载自动清理。`svg.zoom`: `{ "state": "zoom", "min": 0.5, "max": 4, "step": 0.5, "anchor": "center" | "pointer" }`；`anchor:"pointer"` 时还必须写 `"centerX":"viewX","centerY":"viewY"`（状态路径），以鼠标所在 SVG 局部点为中心缩放；默认 center 围绕当前视图中心。`svg.pan`: `{ "xState": "viewX", "yState": "viewY", "speed": 1, "minX": -100, "maxX": 100, "minY": -100, "maxY": 100 }` 拖动 SVG 背景平移视图中心（忽略带 `data-md-ui-drag` 的图形）；与 pointer zoom 组合时必须共享同一对 centerX/centerY 状态。

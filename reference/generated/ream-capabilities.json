@@ -1,0 +1,2777 @@
+{
+  "schemaVersion": 1,
+  "tool": "Ream",
+  "baseline": "v0.13.0",
+  "generatedFrom": "src/lib/uiSchemaData.ts",
+  "regenerate": "npm run ai:resources",
+  "aiBundle": "docs/generated/ream-ai-context.md",
+  "markdownModes": [
+    {
+      "id": "preview",
+      "name": "预览",
+      "description": "渲染 Markdown、公式、代码高亮、表格、本地图片与交互组件"
+    },
+    {
+      "id": "edit",
+      "name": "编辑",
+      "description": "Milkdown 实时渲染单页反向编辑，已支持行内源码纯文本与 HTML 块"
+    },
+    {
+      "id": "source",
+      "name": "源码",
+      "description": "纯文本 Markdown 源码编辑"
+    }
+  ],
+  "interactionModes": [
+    {
+      "id": "declarative",
+      "name": "声明式 UI",
+      "fence": "ream-ui",
+      "description": "同一围栏块里写 { \"type\": \"card\", ... } 的受限 JSON；由宿主 React 用 --ui-* 设计 token 渲染；包含基础 UI、复合节点（tabs/accordion/table/quiz）、SVG 图形节点（12 种基础绘图 + svg-defs/linearGradient/radialGradient/stop/clipPath/symbol/use 共 45 种节点；svg 子节点接受无 svg- 前缀别名）与 repeat 循环；v0.13 支持统一动态绑定（min/max/step/disabled/尺寸/布局/文本等，字段不支持绑定时明确拒绝）、受限表达式与数据操作（append/concat/slice/removeAt/setAt/setProp/map/filter/sort/join/split/history）、derived 派生状态、条件动作 when / if-else / batch 原子批量 / clock 统一逻辑时钟、状态路径更新、timers/tick、transition、SVG 单轴/XY 拖拽（delta 相对位移或 absolute 指针 SVG 局部坐标）、画布平移、指针锚点缩放、本地受限渐变/裁剪/符号复用/虚线流动；禁止 script/foreignObject/外部资源/任意 JS 与任意事件"
+    },
+    {
+      "id": "local-html",
+      "name": "本地 HTML 沙箱组件",
+      "fence": "ream-ui",
+      "description": "同一围栏块里写 { \"component\": \"目录名\", \"props\": {...} }；读取文档同目录 components/<id>/manifest.json + index.html，在 sandbox=\"allow-scripts\" 的隔离 iframe 中运行"
+    }
+  ],
+  "declarativeUi": {
+    "fence": "ream-ui",
+    "legacyFence": "mdtool-ui",
+    "rootRule": "JSON 根对象含 type 即声明式 UI；不能同时写 component",
+    "nodeTypes": [
+      "card",
+      "row",
+      "column",
+      "grid",
+      "divider",
+      "title",
+      "text",
+      "label",
+      "caption",
+      "badge",
+      "icon",
+      "button",
+      "switch",
+      "checkbox",
+      "slider",
+      "input",
+      "select",
+      "segmented",
+      "progress",
+      "alert",
+      "statistic",
+      "tabs",
+      "accordion",
+      "table",
+      "quiz",
+      "svg",
+      "svg-rect",
+      "svg-circle",
+      "svg-ellipse",
+      "svg-line",
+      "svg-polyline",
+      "svg-polygon",
+      "svg-path",
+      "svg-text",
+      "svg-g",
+      "svg-arrow",
+      "svg-grid",
+      "svg-defs",
+      "svg-linearGradient",
+      "svg-radialGradient",
+      "svg-stop",
+      "svg-clipPath",
+      "svg-symbol",
+      "svg-use",
+      "repeat"
+    ],
+    "nodeCount": 45,
+    "nodes": [
+      {
+        "type": "card",
+        "category": "布局",
+        "description": "带细边框和轻微阴影的卡片容器，是整个声明式组件的常用根节点",
+        "fields": [
+          {
+            "name": "title",
+            "kind": "text",
+            "description": "卡片标题（支持状态绑定文本）"
+          },
+          {
+            "name": "description",
+            "kind": "text",
+            "description": "卡片副标题 / 说明"
+          },
+          {
+            "name": "children",
+            "kind": "nodes",
+            "description": "卡片内容子节点数组"
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "category": "布局",
+        "description": "横向弹性布局容器",
+        "fields": [
+          {
+            "name": "children",
+            "kind": "nodes",
+            "description": "子节点数组"
+          },
+          {
+            "name": "gap",
+            "kind": "any",
+            "bindable": true,
+            "description": "间距，如 8 或 \"12px\"、\"8px 16px\"，支持状态/表达式绑定"
+          },
+          {
+            "name": "align",
+            "kind": "string",
+            "description": "交叉轴对齐：start/center/end/stretch/baseline（静态）"
+          },
+          {
+            "name": "justify",
+            "kind": "string",
+            "description": "主轴对齐：start/center/end/between/around/evenly（静态）"
+          },
+          {
+            "name": "wrap",
+            "kind": "boolean",
+            "bindable": true,
+            "description": "是否允许换行，支持布尔绑定"
+          }
+        ]
+      },
+      {
+        "type": "column",
+        "category": "布局",
+        "description": "纵向弹性布局容器",
+        "fields": [
+          {
+            "name": "children",
+            "kind": "nodes",
+            "description": "子节点数组"
+          },
+          {
+            "name": "gap",
+            "kind": "any",
+            "bindable": true,
+            "description": "间距，如 10 或 \"12px\"，支持绑定"
+          },
+          {
+            "name": "align",
+            "kind": "string",
+            "description": "交叉轴对齐：start/center/end/stretch/baseline（静态）"
+          },
+          {
+            "name": "justify",
+            "kind": "string",
+            "description": "主轴对齐：start/center/end/between/around/evenly（静态）"
+          },
+          {
+            "name": "wrap",
+            "kind": "boolean",
+            "bindable": true,
+            "description": "是否允许换行，支持布尔绑定"
+          }
+        ]
+      },
+      {
+        "type": "grid",
+        "category": "布局",
+        "description": "等宽网格布局容器",
+        "fields": [
+          {
+            "name": "children",
+            "kind": "nodes",
+            "description": "子节点数组"
+          },
+          {
+            "name": "columns",
+            "kind": "number",
+            "bindable": true,
+            "description": "列数，1–6，默认 2，支持数值/表达式绑定"
+          },
+          {
+            "name": "gap",
+            "kind": "any",
+            "bindable": true,
+            "description": "间距，如 10 或 \"12px\"，支持绑定"
+          }
+        ]
+      },
+      {
+        "type": "divider",
+        "category": "布局",
+        "description": "分割线（横向或纵向）",
+        "fields": [
+          {
+            "name": "orientation",
+            "kind": "string",
+            "bindable": true,
+            "description": "horizontal（默认）或 vertical，支持状态/表达式绑定",
+            "values": [
+              "horizontal",
+              "vertical"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "title",
+        "category": "文本",
+        "description": "小标题文本",
+        "fields": [
+          {
+            "name": "text",
+            "kind": "text",
+            "description": "标题文字（也兼容 title/label 字段）"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "category": "文本",
+        "description": "正文文本",
+        "fields": [
+          {
+            "name": "text",
+            "kind": "text",
+            "description": "正文文字（支持状态绑定文本）"
+          }
+        ]
+      },
+      {
+        "type": "label",
+        "category": "文本",
+        "description": "字段标签 / 小号粗文本",
+        "fields": [
+          {
+            "name": "text",
+            "kind": "text",
+            "description": "标签文字"
+          }
+        ]
+      },
+      {
+        "type": "caption",
+        "category": "文本",
+        "description": "辅助说明小字",
+        "fields": [
+          {
+            "name": "text",
+            "kind": "text",
+            "description": "说明文字"
+          }
+        ]
+      },
+      {
+        "type": "badge",
+        "category": "状态",
+        "description": "胶囊状态标签",
+        "fields": [
+          {
+            "name": "text",
+            "kind": "text",
+            "description": "标签文字（支持状态绑定文本）"
+          },
+          {
+            "name": "variant",
+            "kind": "string",
+            "bindable": true,
+            "description": "default/secondary/outline/success/warning/danger/accent，支持状态/表达式绑定",
+            "values": [
+              "default",
+              "secondary",
+              "outline",
+              "success",
+              "warning",
+              "danger",
+              "accent"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "icon",
+        "category": "基础动作",
+        "description": "Lucide 线性图标；只允许 docs/generated/ream-icons.json 中列出的静态图标名",
+        "fields": [
+          {
+            "name": "name",
+            "kind": "iconName",
+            "description": "图标名（kebab-case，例如 \"cpu\"、\"circuit-board\"）",
+            "required": true
+          },
+          {
+            "name": "size",
+            "kind": "size",
+            "bindable": true,
+            "description": "xs/sm/md/lg，默认 md，支持状态/表达式绑定",
+            "values": [
+              "xs",
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          {
+            "name": "color",
+            "kind": "iconColor",
+            "description": "语义色（静态，不支持动态绑定）",
+            "values": [
+              "default",
+              "muted",
+              "primary",
+              "accent",
+              "success",
+              "warning",
+              "danger"
+            ]
+          },
+          {
+            "name": "strokeWidth",
+            "kind": "number",
+            "bindable": true,
+            "description": "线宽 1–3，默认 1.75，支持数值/表达式绑定"
+          },
+          {
+            "name": "label",
+            "kind": "text",
+            "description": "无障碍名称；不写则视为装饰图标（aria-hidden）"
+          }
+        ]
+      },
+      {
+        "type": "button",
+        "category": "基础动作",
+        "description": "可点击按钮，通过 onClick/action 执行白名单动作",
+        "fields": [
+          {
+            "name": "text",
+            "kind": "text",
+            "description": "按钮文字（支持状态绑定文本）"
+          },
+          {
+            "name": "variant",
+            "kind": "string",
+            "bindable": true,
+            "description": "default/secondary/outline/ghost/destructive，支持状态/表达式绑定",
+            "values": [
+              "default",
+              "secondary",
+              "outline",
+              "ghost",
+              "destructive"
+            ]
+          },
+          {
+            "name": "size",
+            "kind": "size",
+            "bindable": true,
+            "description": "sm/md/lg，默认 md，支持状态/表达式绑定",
+            "values": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          {
+            "name": "icon",
+            "kind": "iconName",
+            "description": "可选：图标名（如 \"power\"，静态）"
+          },
+          {
+            "name": "color",
+            "kind": "iconColor",
+            "description": "可选：按钮图标语义色（静态）",
+            "values": [
+              "default",
+              "muted",
+              "primary",
+              "accent",
+              "success",
+              "warning",
+              "danger"
+            ]
+          },
+          {
+            "name": "strokeWidth",
+            "kind": "number",
+            "bindable": true,
+            "description": "可选：按钮图标线宽 1–3，支持数值/表达式绑定"
+          },
+          {
+            "name": "iconPosition",
+            "kind": "string",
+            "description": "图标位置 left（默认）或 right（静态，不支持动态绑定）",
+            "values": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "name": "fullWidth",
+            "kind": "boolean",
+            "bindable": true,
+            "description": "是否占满整行，支持布尔绑定"
+          },
+          {
+            "name": "disabled",
+            "kind": "boolean",
+            "bindable": true,
+            "description": "是否禁用，支持布尔绑定（{ state } / { expr }）"
+          },
+          {
+            "name": "onClick",
+            "kind": "actions",
+            "description": "点击执行的动作为动作对象或动作数组（也兼容 action）"
+          }
+        ]
+      },
+      {
+        "type": "switch",
+        "category": "基础动作",
+        "description": "开关，绑定布尔状态",
+        "fields": [
+          {
+            "name": "label",
+            "kind": "text",
+            "description": "左侧标签"
+          },
+          {
+            "name": "bind",
+            "kind": "string",
+            "description": "绑定的 state 键名（布尔）"
+          },
+          {
+            "name": "checked",
+            "kind": "boolean",
+            "bindable": true,
+            "description": "未绑定时的初始值或绑定默认值"
+          },
+          {
+            "name": "disabled",
+            "kind": "boolean",
+            "bindable": true,
+            "description": "是否禁用，支持布尔绑定"
+          },
+          {
+            "name": "onChange",
+            "kind": "actions",
+            "description": "切换后的额外动作"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "category": "基础动作",
+        "description": "复选框，绑定布尔状态",
+        "fields": [
+          {
+            "name": "label",
+            "kind": "text",
+            "description": "标签文字"
+          },
+          {
+            "name": "bind",
+            "kind": "string",
+            "description": "绑定的 state 键名（布尔）"
+          },
+          {
+            "name": "checked",
+            "kind": "boolean",
+            "bindable": true,
+            "description": "未绑定时的初始值或绑定默认值"
+          },
+          {
+            "name": "disabled",
+            "kind": "boolean",
+            "bindable": true,
+            "description": "是否禁用，支持布尔绑定"
+          },
+          {
+            "name": "onChange",
+            "kind": "actions",
+            "description": "切换后的额外动作"
+          }
+        ]
+      },
+      {
+        "type": "slider",
+        "category": "输入",
+        "description": "滑块，绑定数字状态",
+        "fields": [
+          {
+            "name": "label",
+            "kind": "text",
+            "description": "标签文字"
+          },
+          {
+            "name": "bind",
+            "kind": "string",
+            "description": "绑定的 state 键名（数字）"
+          },
+          {
+            "name": "value",
+            "kind": "number",
+            "bindable": true,
+            "description": "未绑定时的初始值，可写状态/表达式绑定作为默认值"
+          },
+          {
+            "name": "min",
+            "kind": "number",
+            "bindable": true,
+            "description": "最小值，默认 0，支持数值/表达式绑定"
+          },
+          {
+            "name": "max",
+            "kind": "number",
+            "bindable": true,
+            "description": "最大值，默认 100，支持数值/表达式绑定"
+          },
+          {
+            "name": "step",
+            "kind": "number",
+            "bindable": true,
+            "description": "步长，默认 1，支持数值/表达式绑定"
+          },
+          {
+            "name": "unit",
+            "kind": "string",
+            "bindable": true,
+            "description": "数值后缀，如 \"%\" 或 \" °C\"，支持状态/表达式绑定"
+          },
+          {
+            "name": "showValue",
+            "kind": "boolean",
+            "bindable": true,
+            "description": "是否显示当前值，默认 true，支持布尔绑定"
+          },
+          {
+            "name": "disabled",
+            "kind": "boolean",
+            "bindable": true,
+            "description": "是否禁用，支持布尔绑定"
+          },
+          {
+            "name": "onChange",
+            "kind": "actions",
+            "description": "改变后的额外动作"
+          }
+        ]
+      },
+      {
+        "type": "input",
+        "category": "输入",
+        "description": "单行输入框，绑定字符串或数字状态",
+        "fields": [
+          {
+            "name": "label",
+            "kind": "text",
+            "description": "标签文字"
+          },
+          {
+            "name": "bind",
+            "kind": "string",
+            "description": "绑定的 state 键名"
+          },
+          {
+            "name": "value",
+            "kind": "any",
+            "bindable": true,
+            "description": "未绑定时的初始值，可写状态/表达式绑定作为默认值"
+          },
+          {
+            "name": "inputType",
+            "kind": "string",
+            "description": "text（默认）/number/password（静态，不支持动态绑定）",
+            "values": [
+              "text",
+              "number",
+              "password"
+            ]
+          },
+          {
+            "name": "placeholder",
+            "kind": "string",
+            "bindable": true,
+            "description": "占位提示，支持状态/表达式绑定"
+          },
+          {
+            "name": "min",
+            "kind": "number",
+            "bindable": true,
+            "description": "number 类型的最小值，支持绑定"
+          },
+          {
+            "name": "max",
+            "kind": "number",
+            "bindable": true,
+            "description": "number 类型的最大值，支持绑定"
+          },
+          {
+            "name": "step",
+            "kind": "number",
+            "bindable": true,
+            "description": "number 类型的步长，支持绑定"
+          },
+          {
+            "name": "maxLength",
+            "kind": "number",
+            "bindable": true,
+            "description": "最大输入长度（1–100000），支持绑定"
+          },
+          {
+            "name": "unit",
+            "kind": "string",
+            "bindable": true,
+            "description": "输入框右侧单位，支持绑定"
+          },
+          {
+            "name": "disabled",
+            "kind": "boolean",
+            "bindable": true,
+            "description": "是否禁用，支持布尔绑定"
+          },
+          {
+            "name": "onChange",
+            "kind": "actions",
+            "description": "输入后的额外动作"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "category": "输入",
+        "description": "下拉选择框，绑定选中项的值",
+        "fields": [
+          {
+            "name": "label",
+            "kind": "text",
+            "description": "标签文字"
+          },
+          {
+            "name": "bind",
+            "kind": "string",
+            "description": "绑定的 state 键名"
+          },
+          {
+            "name": "value",
+            "kind": "any",
+            "bindable": true,
+            "description": "未绑定时的初始值，可写状态/表达式绑定作为默认值"
+          },
+          {
+            "name": "options",
+            "kind": "options",
+            "description": "选项数组：字符串/数字/布尔，或 { label, value, disabled }（label 支持绑定文本；options 本身不支持绑定）"
+          },
+          {
+            "name": "disabled",
+            "kind": "boolean",
+            "bindable": true,
+            "description": "是否禁用，支持布尔绑定"
+          },
+          {
+            "name": "onChange",
+            "kind": "actions",
+            "description": "选择后的额外动作"
+          }
+        ]
+      },
+      {
+        "type": "segmented",
+        "category": "输入",
+        "description": "分段选择器，绑定选中项的值",
+        "fields": [
+          {
+            "name": "label",
+            "kind": "text",
+            "description": "标签文字"
+          },
+          {
+            "name": "bind",
+            "kind": "string",
+            "description": "绑定的 state 键名"
+          },
+          {
+            "name": "value",
+            "kind": "any",
+            "bindable": true,
+            "description": "未绑定时的初始值，可写状态/表达式绑定作为默认值"
+          },
+          {
+            "name": "options",
+            "kind": "options",
+            "description": "选项数组：字符串/数字/布尔，或 { label, value, disabled }（label 支持绑定文本）"
+          },
+          {
+            "name": "disabled",
+            "kind": "boolean",
+            "bindable": true,
+            "description": "是否禁用，支持布尔绑定"
+          },
+          {
+            "name": "onChange",
+            "kind": "actions",
+            "description": "切换后的额外动作"
+          }
+        ]
+      },
+      {
+        "type": "progress",
+        "category": "状态",
+        "description": "进度条，可绑定数字状态",
+        "fields": [
+          {
+            "name": "label",
+            "kind": "text",
+            "description": "标签文字"
+          },
+          {
+            "name": "bind",
+            "kind": "string",
+            "description": "绑定的 state 键名（数字）"
+          },
+          {
+            "name": "value",
+            "kind": "number",
+            "bindable": true,
+            "description": "当前值，默认 0，可写状态/表达式绑定"
+          },
+          {
+            "name": "max",
+            "kind": "number",
+            "bindable": true,
+            "description": "最大值，默认 100，支持数值/表达式绑定"
+          },
+          {
+            "name": "showValue",
+            "kind": "boolean",
+            "bindable": true,
+            "description": "是否显示百分比，默认 true，支持布尔绑定"
+          }
+        ]
+      },
+      {
+        "type": "alert",
+        "category": "状态",
+        "description": "提示框，支持 info/success/warning/danger 四种语义",
+        "fields": [
+          {
+            "name": "variant",
+            "kind": "string",
+            "bindable": true,
+            "description": "info（默认）/success/warning/danger，支持状态/表达式绑定",
+            "values": [
+              "info",
+              "success",
+              "warning",
+              "danger"
+            ]
+          },
+          {
+            "name": "title",
+            "kind": "text",
+            "description": "标题"
+          },
+          {
+            "name": "text",
+            "kind": "text",
+            "description": "正文（支持状态绑定文本）"
+          },
+          {
+            "name": "children",
+            "kind": "nodes",
+            "description": "可选子节点"
+          }
+        ]
+      },
+      {
+        "type": "statistic",
+        "category": "数据摘要",
+        "description": "统计数值展示卡片",
+        "fields": [
+          {
+            "name": "label",
+            "kind": "text",
+            "description": "指标名称"
+          },
+          {
+            "name": "value",
+            "kind": "any",
+            "bindable": true,
+            "description": "数值或绑定对象（也兼容 text 字段）"
+          },
+          {
+            "name": "bind",
+            "kind": "string",
+            "description": "绑定的 state 键名（优先于 value）"
+          },
+          {
+            "name": "prefix",
+            "kind": "string",
+            "bindable": true,
+            "description": "数值前缀，支持状态/表达式绑定"
+          },
+          {
+            "name": "suffix",
+            "kind": "string",
+            "bindable": true,
+            "description": "数值后缀，如 \" V\"、\" %\"，支持状态/表达式绑定"
+          }
+        ]
+      },
+      {
+        "type": "tabs",
+        "category": "复合节点",
+        "description": "标签页：点击切换显示不同子节点内容（内部状态用 path 键自动保存在组件 state 中，无需外部 state）",
+        "fields": [
+          {
+            "name": "tabs",
+            "kind": "any",
+            "description": "标签页数组：{ label: string|绑定文本, value?: string|number, children?: 节点数组 }；value 缺省用下标",
+            "required": true
+          },
+          {
+            "name": "bind",
+            "kind": "string",
+            "description": "可选：把当前标签的 value 绑定到外部 state 键名（不写则用内部状态）"
+          },
+          {
+            "name": "value",
+            "kind": "any",
+            "bindable": true,
+            "description": "未绑定时的初始激活标签 value，可写状态/表达式绑定作为默认值"
+          },
+          {
+            "name": "onChange",
+            "kind": "actions",
+            "description": "切换标签后的额外动作"
+          }
+        ]
+      },
+      {
+        "type": "accordion",
+        "category": "复合节点",
+        "description": "折叠面板：点击标题展开/收起子节点内容",
+        "fields": [
+          {
+            "name": "items",
+            "kind": "any",
+            "description": "折叠项数组：{ title: string|绑定文本, children?: 节点数组, defaultOpen?: boolean }",
+            "required": true
+          },
+          {
+            "name": "multiple",
+            "kind": "boolean",
+            "description": "是否允许多项同时展开，默认 false（每次只展开一项）"
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "category": "复合节点",
+        "description": "声明式数据表格：表头对齐 + 行数据，支持状态绑定单元格",
+        "fields": [
+          {
+            "name": "headers",
+            "kind": "any",
+            "description": "表头数组：字符串或 { label: string, align?: \"left\"|\"center\"|\"right\" }",
+            "required": true
+          },
+          {
+            "name": "rows",
+            "kind": "any",
+            "description": "二维数组（每行单元格为字符串/数字/布尔或状态绑定文本对象），或数据绑定对象 { state: \"rows\" } / { expr: \"[[...]]\" }（表达式也可返回二维数组）"
+          },
+          {
+            "name": "caption",
+            "kind": "text",
+            "description": "可选表格标题/说明"
+          }
+        ]
+      },
+      {
+        "type": "quiz",
+        "category": "复合节点",
+        "description": "单项选择题：选择选项、提交判分、显示正确答案与解析，可重新作答",
+        "fields": [
+          {
+            "name": "question",
+            "kind": "text",
+            "description": "题干文字（支持状态绑定文本）",
+            "required": true
+          },
+          {
+            "name": "options",
+            "kind": "options",
+            "description": "2–8 个字符串选项（按顺序自动标 A/B/C…）",
+            "required": true
+          },
+          {
+            "name": "answer",
+            "kind": "number",
+            "description": "正确答案的 0 起始选项下标，如 0 表示 A",
+            "required": true
+          },
+          {
+            "name": "explanation",
+            "kind": "text",
+            "description": "可选：答对/答错后显示的解析文字"
+          }
+        ]
+      },
+      {
+        "type": "svg",
+        "category": "SVG 绘图",
+        "description": "SVG 绘图容器：viewBox 必填（4 个数字，宽高必须 >0），children 可放 SVG 图形节点、svg-defs 定义和 repeat（也接受容器内别名）；响应式缩放并跟随 --ui-* 主题变量；支持滚轮缩放（默认中心/可选指针锚点）与画布平移；禁止 script/foreignObject/style/外部资源/任意事件（局部定义 id 与本地渐变/裁剪引用除外）",
+        "fields": [
+          {
+            "name": "viewBox",
+            "kind": "string",
+            "description": "坐标系，4 个数字字符串，如 \"0 0 320 200\"（宽高必须 >0）",
+            "required": true
+          },
+          {
+            "name": "label",
+            "kind": "text",
+            "description": "无障碍说明（aria-label），可选"
+          },
+          {
+            "name": "preserveAspectRatio",
+            "kind": "string",
+            "description": "默认 \"xMidYMid meet\"；可选 none / xMidYMid meet / xMinYMin slice 等"
+          },
+          {
+            "name": "zoom",
+            "kind": "any",
+            "description": "可选滚轮缩放：{ state: 缩放状态键, min?, max?, step?, anchor?: \"center\"|\"pointer\" }；anchor=pointer 时还必须写 centerX/centerY（保存 viewBox 中心的状态路径），以鼠标所在 SVG 局部坐标为中心缩放；默认 anchor=center 围绕当前视图中心缩放"
+          },
+          {
+            "name": "pan",
+            "kind": "any",
+            "description": "可选画布平移：{ xState, yState, speed?, minX?, maxX?, minY?, maxY? }，拖动 SVG 背景时按 SVG 局部坐标反向修改 viewBox 中心（与 anchor=pointer 的 zoom 组合时需共享同一对 centerX/centerY 状态）"
+          },
+          {
+            "name": "children",
+            "kind": "nodes",
+            "description": "SVG 子节点数组（图形节点、svg-defs、svg-use、repeat 循环或容器内别名；repeat 的 template 只能是可绘制图形节点，不能生成 defs）",
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": "svg-rect",
+        "category": "SVG 绘图",
+        "description": "矩形（芯片外壳、模块框、寄存器位格等）",
+        "fields": [
+          {
+            "name": "x",
+            "kind": "any",
+            "description": "左上角 x（数字或绑定）"
+          },
+          {
+            "name": "y",
+            "kind": "any",
+            "description": "左上角 y"
+          },
+          {
+            "name": "width",
+            "kind": "any",
+            "description": "宽"
+          },
+          {
+            "name": "height",
+            "kind": "any",
+            "description": "高"
+          },
+          {
+            "name": "rx",
+            "kind": "any",
+            "description": "圆角半径 x，可选"
+          },
+          {
+            "name": "ry",
+            "kind": "any",
+            "description": "圆角半径 y，可选"
+          },
+          {
+            "name": "fill",
+            "kind": "any",
+            "description": "填充色：颜色字符串（#rgb/#rrggbb/#rrggbbaa、rgb()/hsl()、颜色名、none/transparent/currentColor）、var(--ui-*) 变量、本地渐变引用 \"url(#gradientId)\"，或状态/表达式绑定对象 { state|expr, true, false, map? }"
+          },
+          {
+            "name": "stroke",
+            "kind": "any",
+            "description": "描边色（同 fill 规则，支持本地渐变 url(#gradientId) 与状态/表达式绑定）"
+          },
+          {
+            "name": "strokeWidth",
+            "kind": "any",
+            "description": "线宽 0–100，数字或状态/表达式绑定"
+          },
+          {
+            "name": "strokeDasharray",
+            "kind": "any",
+            "description": "虚线样式，如 \"5 4\" 或 \"none\"，也支持绑定"
+          },
+          {
+            "name": "strokeLinecap",
+            "kind": "any",
+            "description": "线端样式 butt/round/square，也支持绑定"
+          },
+          {
+            "name": "strokeLinejoin",
+            "kind": "any",
+            "description": "拐角样式 miter/round/bevel，也支持绑定"
+          },
+          {
+            "name": "opacity",
+            "kind": "any",
+            "description": "整体透明度 0–1，数字或状态/表达式绑定"
+          },
+          {
+            "name": "fillOpacity",
+            "kind": "any",
+            "description": "填充透明度 0–1，数字或状态/表达式绑定"
+          },
+          {
+            "name": "strokeOpacity",
+            "kind": "any",
+            "description": "描边透明度 0–1，数字或状态/表达式绑定"
+          },
+          {
+            "name": "transform",
+            "kind": "any",
+            "description": "SVG transform：只允许 translate/scale/rotate/skewX/skewY/matrix，如 \"translate(10,20) rotate(30)\"；也支持绑定"
+          },
+          {
+            "name": "rotate",
+            "kind": "any",
+            "description": "旋转角度（度，-3600–3600，支持状态/表达式绑定）；默认绕图形中心旋转"
+          },
+          {
+            "name": "rotateX",
+            "kind": "any",
+            "description": "旋转中心 x（可选，数字或状态/表达式绑定；不写时自动取图形中心）"
+          },
+          {
+            "name": "rotateY",
+            "kind": "any",
+            "description": "旋转中心 y（可选，数字或状态/表达式绑定；不写时自动取图形中心）"
+          },
+          {
+            "name": "clipPath",
+            "kind": "any",
+            "description": "可选：本地裁剪引用 \"url(#clipId)\"（引用 svg-defs 中的 svg-clipPath）或状态/表达式绑定对象"
+          },
+          {
+            "name": "transition",
+            "kind": "any",
+            "description": "可选：CSS 过渡动画对象 { duration: 1–5000(ms), easing?, delay?, properties? }；纯视觉过渡，不参与逻辑时钟"
+          },
+          {
+            "name": "drag",
+            "kind": "any",
+            "description": "可选受控拖拽：兼容单轴 { state, axis?: \"x\"|\"y\", min?, max?, step?, speed?, mode?: \"delta\"|\"absolute\" }；XY 双轴 { axis: \"xy\", xState, yState, xMin?, xMax?, yMin?, yMax?, xStep?, yStep?, speed?, mode? }；delta 按相对位移（起点锚定），absolute 写入指针 SVG 局部坐标"
+          },
+          {
+            "name": "onHover",
+            "kind": "actions",
+            "description": "可选：指针移入图形时执行白名单动作（支持条件、if/batch/clock）"
+          },
+          {
+            "name": "onHoverOut",
+            "kind": "actions",
+            "description": "可选：指针移出图形时执行白名单动作"
+          },
+          {
+            "name": "onClick",
+            "kind": "actions",
+            "description": "可选：点击图形执行白名单动作 set/toggle/add/reset/tick/if/batch/clock（也支持 action）；禁止任意 JS/其他事件"
+          },
+          {
+            "name": "dashFlow",
+            "kind": "any",
+            "description": "可选虚线流动动画（纯视觉，独立于逻辑时钟）：{ duration?: 1–10000ms（默认 800）, distance?: 1–500（默认 20，虚线偏移距离）, reverse?: boolean, easing?: linear/ease/ease-in/ease-out/ease-in-out, running?: boolean 或状态/表达式绑定 }"
+          }
+        ]
+      },
+      {
+        "type": "svg-circle",
+        "category": "SVG 绘图",
+        "description": "圆形（LED、节点、定位点等）；颜色/半径可绑定状态",
+        "fields": [
+          {
+            "name": "cx",
+            "kind": "any",
+            "description": "圆心 x"
+          },
+          {
+            "name": "cy",
+            "kind": "any",
+            "description": "圆心 y"
+          },
+          {
+            "name": "r",
+            "kind": "any",
+            "description": "半径"
+          },
+          {
+            "name": "fill",
+            "kind": "any",
+            "description": "填充色：颜色字符串（#rgb/#rrggbb/#rrggbbaa、rgb()/hsl()、颜色名、none/transparent/currentColor）、var(--ui-*) 变量、本地渐变引用 \"url(#gradientId)\"，或状态/表达式绑定对象 { state|expr, true, false, map? }"
+          },
+          {
+            "name": "stroke",
+            "kind": "any",
+            "description": "描边色（同 fill 规则，支持本地渐变 url(#gradientId) 与状态/表达式绑定）"
+          },
+          {
+            "name": "strokeWidth",
+            "kind": "any",
+            "description": "线宽 0–100，数字或状态/表达式绑定"
+          },
+          {
+            "name": "strokeDasharray",
+            "kind": "any",
+            "description": "虚线样式，如 \"5 4\" 或 \"none\"，也支持绑定"
+          },
+          {
+            "name": "strokeLinecap",
+            "kind": "any",
+            "description": "线端样式 butt/round/square，也支持绑定"
+          },
+          {
+            "name": "strokeLinejoin",
+            "kind": "any",
+            "description": "拐角样式 miter/round/bevel，也支持绑定"
+          },
+          {
+            "name": "opacity",
+            "kind": "any",
+            "description": "整体透明度 0–1，数字或状态/表达式绑定"
+          },
+          {
+            "name": "fillOpacity",
+            "kind": "any",
+            "description": "填充透明度 0–1，数字或状态/表达式绑定"
+          },
+          {
+            "name": "strokeOpacity",
+            "kind": "any",
+            "description": "描边透明度 0–1，数字或状态/表达式绑定"
+          },
+          {
+            "name": "transform",
+            "kind": "any",
+            "description": "SVG transform：只允许 translate/scale/rotate/skewX/skewY/matrix，如 \"translate(10,20) rotate(30)\"；也支持绑定"
+          },
+          {
+            "name": "rotate",
+            "kind": "any",
+            "description": "旋转角度（度，-3600–3600，支持状态/表达式绑定）；默认绕图形中心旋转"
+          },
+          {
+            "name": "rotateX",
+            "kind": "any",
+            "description": "旋转中心 x（可选，数字或状态/表达式绑定；不写时自动取图形中心）"
+          },
+          {
+            "name": "rotateY",
+            "kind": "any",
+            "description": "旋转中心 y（可选，数字或状态/表达式绑定；不写时自动取图形中心）"
+          },
+          {
+            "name": "clipPath",
+            "kind": "any",
+            "description": "可选：本地裁剪引用 \"url(#clipId)\"（引用 svg-defs 中的 svg-clipPath）或状态/表达式绑定对象"
+          },
+          {
+            "name": "transition",
+            "kind": "any",
+            "description": "可选：CSS 过渡动画对象 { duration: 1–5000(ms), easing?, delay?, properties? }；纯视觉过渡，不参与逻辑时钟"
+          },
+          {
+            "name": "drag",
+            "kind": "any",
+            "description": "可选受控拖拽：兼容单轴 { state, axis?: \"x\"|\"y\", min?, max?, step?, speed?, mode?: \"delta\"|\"absolute\" }；XY 双轴 { axis: \"xy\", xState, yState, xMin?, xMax?, yMin?, yMax?, xStep?, yStep?, speed?, mode? }；delta 按相对位移（起点锚定），absolute 写入指针 SVG 局部坐标"
+          },
+          {
+            "name": "onHover",
+            "kind": "actions",
+            "description": "可选：指针移入图形时执行白名单动作（支持条件、if/batch/clock）"
+          },
+          {
+            "name": "onHoverOut",
+            "kind": "actions",
+            "description": "可选：指针移出图形时执行白名单动作"
+          },
+          {
+            "name": "onClick",
+            "kind": "actions",
+            "description": "可选：点击图形执行白名单动作 set/toggle/add/reset/tick/if/batch/clock（也支持 action）；禁止任意 JS/其他事件"
+          },
+          {
+            "name": "dashFlow",
+            "kind": "any",
+            "description": "可选虚线流动动画（纯视觉，独立于逻辑时钟）：{ duration?: 1–10000ms（默认 800）, distance?: 1–500（默认 20，虚线偏移距离）, reverse?: boolean, easing?: linear/ease/ease-in/ease-out/ease-in-out, running?: boolean 或状态/表达式绑定 }"
+          }
+        ]
+      },
+      {
+        "type": "svg-ellipse",
+        "category": "SVG 绘图",
+        "description": "椭圆",
+        "fields": [
+          {
+            "name": "cx",
+            "kind": "any",
+            "description": "中心 x"
+          },
+          {
+            "name": "cy",
+            "kind": "any",
+            "description": "中心 y"
+          },
+          {
+            "name": "rx",
+            "kind": "any",
+            "description": "水平半径"
+          },
+          {
+            "name": "ry",
+            "kind": "any",
+            "description": "垂直半径"
+          },
+          {
+            "name": "fill",
+            "kind": "any",
+            "description": "填充色：颜色字符串（#rgb/#rrggbb/#rrggbbaa、rgb()/hsl()、颜色名、none/transparent/currentColor）、var(--ui-*) 变量、本地渐变引用 \"url(#gradientId)\"，或状态/表达式绑定对象 { state|expr, true, false, map? }"
+          },
+          {
+            "name": "stroke",
+            "kind": "any",
+            "description": "描边色（同 fill 规则，支持本地渐变 url(#gradientId) 与状态/表达式绑定）"
+          },
+          {
+            "name": "strokeWidth",
+            "kind": "any",
+            "description": "线宽 0–100，数字或状态/表达式绑定"
+          },
+          {
+            "name": "strokeDasharray",
+            "kind": "any",
+            "description": "虚线样式，如 \"5 4\" 或 \"none\"，也支持绑定"
+          },
+          {
+            "name": "strokeLinecap",
+            "kind": "any",
+            "description": "线端样式 butt/round/square，也支持绑定"
+          },
+          {
+            "name": "strokeLinejoin",
+            "kind": "any",
+            "description": "拐角样式 miter/round/bevel，也支持绑定"
+          },
+          {
+            "name": "opacity",
+            "kind": "any",
+            "description": "整体透明度 0–1，数字或状态/表达式绑定"
+          },
+          {
+            "name": "fillOpacity",
+            "kind": "any",
+            "description": "填充透明度 0–1，数字或状态/表达式绑定"
+          },
+          {
+            "name": "strokeOpacity",
+            "kind": "any",
+            "description": "描边透明度 0–1，数字或状态/表达式绑定"
+          },
+          {
+            "name": "transform",
+            "kind": "any",
+            "description": "SVG transform：只允许 translate/scale/rotate/skewX/skewY/matrix，如 \"translate(10,20) rotate(30)\"；也支持绑定"
+          },
+          {
+            "name": "rotate",
+            "kind": "any",
+            "description": "旋转角度（度，-3600–3600，支持状态/表达式绑定）；默认绕图形中心旋转"
+          },
+          {
+            "name": "rotateX",
+            "kind": "any",
+            "description": "旋转中心 x（可选，数字或状态/表达式绑定；不写时自动取图形中心）"
+          },
+          {
+            "name": "rotateY",
+            "kind": "any",
+            "description": "旋转中心 y（可选，数字或状态/表达式绑定；不写时自动取图形中心）"
+          },
+          {
+            "name": "clipPath",
+            "kind": "any",
+            "description": "可选：本地裁剪引用 \"url(#clipId)\"（引用 svg-defs 中的 svg-clipPath）或状态/表达式绑定对象"
+          },
+          {
+            "name": "transition",
+            "kind": "any",
+            "description": "可选：CSS 过渡动画对象 { duration: 1–5000(ms), easing?, delay?, properties? }；纯视觉过渡，不参与逻辑时钟"
+          },
+          {
+            "name": "drag",
+            "kind": "any",
+            "description": "可选受控拖拽：兼容单轴 { state, axis?: \"x\"|\"y\", min?, max?, step?, speed?, mode?: \"delta\"|\"absolute\" }；XY 双轴 { axis: \"xy\", xState, yState, xMin?, xMax?, yMin?, yMax?, xStep?, yStep?, speed?, mode? }；delta 按相对位移（起点锚定），absolute 写入指针 SVG 局部坐标"
+          },
+          {
+            "name": "onHover",
+            "kind": "actions",
+            "description": "可选：指针移入图形时执行白名单动作（支持条件、if/batch/clock）"
+          },
+          {
+            "name": "onHoverOut",
+            "kind": "actions",
+            "description": "可选：指针移出图形时执行白名单动作"
+          },
+          {
+            "name": "onClick",
+            "kind": "actions",
+            "description": "可选：点击图形执行白名单动作 set/toggle/add/reset/tick/if/batch/clock（也支持 action）；禁止任意 JS/其他事件"
+          },
+          {
+            "name": "dashFlow",
+            "kind": "any",
+            "description": "可选虚线流动动画（纯视觉，独立于逻辑时钟）：{ duration?: 1–10000ms（默认 800）, distance?: 1–500（默认 20，虚线偏移距离）, reverse?: boolean, easing?: linear/ease/ease-in/ease-out/ease-in-out, running?: boolean 或状态/表达式绑定 }"
+          }
+        ]
+      },
+      {
+        "type": "svg-line",
+        "category": "SVG 绘图",
+        "description": "直线（连线、引脚、分割线）；颜色/虚线/流动效果可绑定状态",
+        "fields": [
+          {
+            "name": "x1",
+            "kind": "any",
+            "description": "起点 x"
+          },
+          {
+            "name": "y1",
+            "kind": "any",
+            "description": "起点 y"
+          },
+          {
+            "name": "x2",
+            "kind": "any",
+            "description": "终点 x"
+          },
+          {
+            "name": "y2",
+            "kind": "any",
+            "description": "终点 y"
+          },
+          {
+            "name": "fill",
+            "kind": "any",
+            "description": "填充色：颜色字符串（#rgb/#rrggbb/#rrggbbaa、rgb()/hsl()、颜色名、none/transparent/currentColor）、var(--ui-*) 变量、本地渐变引用 \"url(#gradientId)\"，或状态/表达式绑定对象 { state|expr, true, false, map? }"
+          },
+          {
+            "name": "stroke",
+            "kind": "any",
+            "description": "描边色（同 fill 规则，支持本地渐变 url(#gradientId) 与状态/表达式绑定）"
+          },
+          {
+            "name": "strokeWidth",
+            "kind": "any",
+            "description": "线宽 0–100，数字或状态/表达式绑定"
+          },
+          {
+            "name": "strokeDasharray",
+            "kind": "any",
+            "description": "虚线样式，如 \"5 4\" 或 \"none\"，也支持绑定"
+          },
+          {
+            "name": "strokeLinecap",
+            "kind": "any",
+            "description": "线端样式 butt/round/square，也支持绑定"
+          },
+          {
+            "name": "strokeLinejoin",
+            "kind": "any",
+            "description": "拐角样式 miter/round/bevel，也支持绑定"
+          },
+          {
+            "name": "opacity",
+            "kind": "any",
+            "description": "整体透明度 0–1，数字或状态/表达式绑定"
+          },
+          {
+            "name": "fillOpacity",
+            "kind": "any",
+            "description": "填充透明度 0–1，数字或状态/表达式绑定"
+          },
+          {
+            "name": "strokeOpacity",
+            "kind": "any",
+            "description": "描边透明度 0–1，数字或状态/表达式绑定"
+          },
+          {
+            "name": "transform",
+            "kind": "any",
+            "description": "SVG transform：只允许 translate/scale/rotate/skewX/skewY/matrix，如 \"translate(10,20) rotate(30)\"；也支持绑定"
+          },
+          {
+            "name": "rotate",
+            "kind": "any",
+            "description": "旋转角度（度，-3600–3600，支持状态/表达式绑定）；默认绕图形中心旋转"
+          },
+          {
+            "name": "rotateX",
+            "kind": "any",
+            "description": "旋转中心 x（可选，数字或状态/表达式绑定；不写时自动取图形中心）"
+          },
+          {
+            "name": "rotateY",
+            "kind": "any",
+            "description": "旋转中心 y（可选，数字或状态/表达式绑定；不写时自动取图形中心）"
+          },
+          {
+            "name": "clipPath",
+            "kind": "any",
+            "description": "可选：本地裁剪引用 \"url(#clipId)\"（引用 svg-defs 中的 svg-clipPath）或状态/表达式绑定对象"
+          },
+          {
+            "name": "transition",
+            "kind": "any",
+            "description": "可选：CSS 过渡动画对象 { duration: 1–5000(ms), easing?, delay?, properties? }；纯视觉过渡，不参与逻辑时钟"
+          },
+          {
+            "name": "drag",
+            "kind": "any",
+            "description": "可选受控拖拽：兼容单轴 { state, axis?: \"x\"|\"y\", min?, max?, step?, speed?, mode?: \"delta\"|\"absolute\" }；XY 双轴 { axis: \"xy\", xState, yState, xMin?, xMax?, yMin?, yMax?, xStep?, yStep?, speed?, mode? }；delta 按相对位移（起点锚定），absolute 写入指针 SVG 局部坐标"
+          },
+          {
+            "name": "onHover",
+            "kind": "actions",
+            "description": "可选：指针移入图形时执行白名单动作（支持条件、if/batch/clock）"
+          },
+          {
+            "name": "onHoverOut",
+            "kind": "actions",
+            "description": "可选：指针移出图形时执行白名单动作"
+          },
+          {
+            "name": "onClick",
+            "kind": "actions",
+            "description": "可选：点击图形执行白名单动作 set/toggle/add/reset/tick/if/batch/clock（也支持 action）；禁止任意 JS/其他事件"
+          },
+          {
+            "name": "dashFlow",
+            "kind": "any",
+            "description": "可选虚线流动动画（纯视觉，独立于逻辑时钟）：{ duration?: 1–10000ms（默认 800）, distance?: 1–500（默认 20，虚线偏移距离）, reverse?: boolean, easing?: linear/ease/ease-in/ease-out/ease-in-out, running?: boolean 或状态/表达式绑定 }"
+          }
+        ]
+      },
+      {
+        "type": "svg-polyline",
+        "category": "SVG 绘图",
+        "description": "折线（连线路径、波形折线）；points 支持状态/表达式绑定",
+        "fields": [
+          {
+            "name": "points",
+            "kind": "any",
+            "description": "点列表：\"x,y x,y ...\" 字符串、[x,y] 数组或数字数组，也支持 { state } / { expr } 动态绑定（如 \"0,0 10,10 \" 表达式拼接）",
+            "required": true
+          },
+          {
+            "name": "fill",
+            "kind": "any",
+            "description": "填充色：颜色字符串（#rgb/#rrggbb/#rrggbbaa、rgb()/hsl()、颜色名、none/transparent/currentColor）、var(--ui-*) 变量、本地渐变引用 \"url(#gradientId)\"，或状态/表达式绑定对象 { state|expr, true, false, map? }"
+          },
+          {
+            "name": "stroke",
+            "kind": "any",
+            "description": "描边色（同 fill 规则，支持本地渐变 url(#gradientId) 与状态/表达式绑定）"
+          },
+          {
+            "name": "strokeWidth",
+            "kind": "any",
+            "description": "线宽 0–100，数字或状态/表达式绑定"
+          },
+          {
+            "name": "strokeDasharray",
+            "kind": "any",
+            "description": "虚线样式，如 \"5 4\" 或 \"none\"，也支持绑定"
+          },
+          {
+            "name": "strokeLinecap",
+            "kind": "any",
+            "description": "线端样式 butt/round/square，也支持绑定"
+          },
+          {
+            "name": "strokeLinejoin",
+            "kind": "any",
+            "description": "拐角样式 miter/round/bevel，也支持绑定"
+          },
+          {
+            "name": "opacity",
+            "kind": "any",
+            "description": "整体透明度 0–1，数字或状态/表达式绑定"
+          },
+          {
+            "name": "fillOpacity",
+            "kind": "any",
+            "description": "填充透明度 0–1，数字或状态/表达式绑定"
+          },
+          {
+            "name": "strokeOpacity",
+            "kind": "any",
+            "description": "描边透明度 0–1，数字或状态/表达式绑定"
+          },
+          {
+            "name": "transform",
+            "kind": "any",
+            "description": "SVG transform：只允许 translate/scale/rotate/skewX/skewY/matrix，如 \"translate(10,20) rotate(30)\"；也支持绑定"
+          },
+          {
+            "name": "rotate",
+            "kind": "any",
+            "description": "旋转角度（度，-3600–3600，支持状态/表达式绑定）；默认绕图形中心旋转"
+          },
+          {
+            "name": "rotateX",
+            "kind": "any",
+            "description": "旋转中心 x（可选，数字或状态/表达式绑定；不写时自动取图形中心）"
+          },
+          {
+            "name": "rotateY",
+            "kind": "any",
+            "description": "旋转中心 y（可选，数字或状态/表达式绑定；不写时自动取图形中心）"
+          },
+          {
+            "name": "clipPath",
+            "kind": "any",
+            "description": "可选：本地裁剪引用 \"url(#clipId)\"（引用 svg-defs 中的 svg-clipPath）或状态/表达式绑定对象"
+          },
+          {
+            "name": "transition",
+            "kind": "any",
+            "description": "可选：CSS 过渡动画对象 { duration: 1–5000(ms), easing?, delay?, properties? }；纯视觉过渡，不参与逻辑时钟"
+          },
+          {
+            "name": "drag",
+            "kind": "any",
+            "description": "可选受控拖拽：兼容单轴 { state, axis?: \"x\"|\"y\", min?, max?, step?, speed?, mode?: \"delta\"|\"absolute\" }；XY 双轴 { axis: \"xy\", xState, yState, xMin?, xMax?, yMin?, yMax?, xStep?, yStep?, speed?, mode? }；delta 按相对位移（起点锚定），absolute 写入指针 SVG 局部坐标"
+          },
+          {
+            "name": "onHover",
+            "kind": "actions",
+            "description": "可选：指针移入图形时执行白名单动作（支持条件、if/batch/clock）"
+          },
+          {
+            "name": "onHoverOut",
+            "kind": "actions",
+            "description": "可选：指针移出图形时执行白名单动作"
+          },
+          {
+            "name": "onClick",
+            "kind": "actions",
+            "description": "可选：点击图形执行白名单动作 set/toggle/add/reset/tick/if/batch/clock（也支持 action）；禁止任意 JS/其他事件"
+          },
+          {
+            "name": "dashFlow",
+            "kind": "any",
+            "description": "可选虚线流动动画（纯视觉，独立于逻辑时钟）：{ duration?: 1–10000ms（默认 800）, distance?: 1–500（默认 20，虚线偏移距离）, reverse?: boolean, easing?: linear/ease/ease-in/ease-out/ease-in-out, running?: boolean 或状态/表达式绑定 }"
+          }
+        ]
+      },
+      {
+        "type": "svg-polygon",
+        "category": "SVG 绘图",
+        "description": "多边形（MOS 管、箭头头部、芯片定位缺口等）；points 支持动态绑定",
+        "fields": [
+          {
+            "name": "points",
+            "kind": "any",
+            "description": "点列表：\"x,y x,y ...\" 字符串、[x,y] 数组或数字数组，也支持 { state } / { expr } 动态绑定",
+            "required": true
+          },
+          {
+            "name": "fill",
+            "kind": "any",
+            "description": "填充色：颜色字符串（#rgb/#rrggbb/#rrggbbaa、rgb()/hsl()、颜色名、none/transparent/currentColor）、var(--ui-*) 变量、本地渐变引用 \"url(#gradientId)\"，或状态/表达式绑定对象 { state|expr, true, false, map? }"
+          },
+          {
+            "name": "stroke",
+            "kind": "any",
+            "description": "描边色（同 fill 规则，支持本地渐变 url(#gradientId) 与状态/表达式绑定）"
+          },
+          {
+            "name": "strokeWidth",
+            "kind": "any",
+            "description": "线宽 0–100，数字或状态/表达式绑定"
+          },
+          {
+            "name": "strokeDasharray",
+            "kind": "any",
+            "description": "虚线样式，如 \"5 4\" 或 \"none\"，也支持绑定"
+          },
+          {
+            "name": "strokeLinecap",
+            "kind": "any",
+            "description": "线端样式 butt/round/square，也支持绑定"
+          },
+          {
+            "name": "strokeLinejoin",
+            "kind": "any",
+            "description": "拐角样式 miter/round/bevel，也支持绑定"
+          },
+          {
+            "name": "opacity",
+            "kind": "any",
+            "description": "整体透明度 0–1，数字或状态/表达式绑定"
+          },
+          {
+            "name": "fillOpacity",
+            "kind": "any",
+            "description": "填充透明度 0–1，数字或状态/表达式绑定"
+          },
+          {
+            "name": "strokeOpacity",
+            "kind": "any",
+            "description": "描边透明度 0–1，数字或状态/表达式绑定"
+          },
+          {
+            "name": "transform",
+            "kind": "any",
+            "description": "SVG transform：只允许 translate/scale/rotate/skewX/skewY/matrix，如 \"translate(10,20) rotate(30)\"；也支持绑定"
+          },
+          {
+            "name": "rotate",
+            "kind": "any",
+            "description": "旋转角度（度，-3600–3600，支持状态/表达式绑定）；默认绕图形中心旋转"
+          },
+          {
+            "name": "rotateX",
+            "kind": "any",
+            "description": "旋转中心 x（可选，数字或状态/表达式绑定；不写时自动取图形中心）"
+          },
+          {
+            "name": "rotateY",
+            "kind": "any",
+            "description": "旋转中心 y（可选，数字或状态/表达式绑定；不写时自动取图形中心）"
+          },
+          {
+            "name": "clipPath",
+            "kind": "any",
+            "description": "可选：本地裁剪引用 \"url(#clipId)\"（引用 svg-defs 中的 svg-clipPath）或状态/表达式绑定对象"
+          },
+          {
+            "name": "transition",
+            "kind": "any",
+            "description": "可选：CSS 过渡动画对象 { duration: 1–5000(ms), easing?, delay?, properties? }；纯视觉过渡，不参与逻辑时钟"
+          },
+          {
+            "name": "drag",
+            "kind": "any",
+            "description": "可选受控拖拽：兼容单轴 { state, axis?: \"x\"|\"y\", min?, max?, step?, speed?, mode?: \"delta\"|\"absolute\" }；XY 双轴 { axis: \"xy\", xState, yState, xMin?, xMax?, yMin?, yMax?, xStep?, yStep?, speed?, mode? }；delta 按相对位移（起点锚定），absolute 写入指针 SVG 局部坐标"
+          },
+          {
+            "name": "onHover",
+            "kind": "actions",
+            "description": "可选：指针移入图形时执行白名单动作（支持条件、if/batch/clock）"
+          },
+          {
+            "name": "onHoverOut",
+            "kind": "actions",
+            "description": "可选：指针移出图形时执行白名单动作"
+          },
+          {
+            "name": "onClick",
+            "kind": "actions",
+            "description": "可选：点击图形执行白名单动作 set/toggle/add/reset/tick/if/batch/clock（也支持 action）；禁止任意 JS/其他事件"
+          },
+          {
+            "name": "dashFlow",
+            "kind": "any",
+            "description": "可选虚线流动动画（纯视觉，独立于逻辑时钟）：{ duration?: 1–10000ms（默认 800）, distance?: 1–500（默认 20，虚线偏移距离）, reverse?: boolean, easing?: linear/ease/ease-in/ease-out/ease-in-out, running?: boolean 或状态/表达式绑定 }"
+          }
+        ]
+      },
+      {
+        "type": "svg-path",
+        "category": "SVG 绘图",
+        "description": "任意路径（芯片定位缺口、自定义符号、曲线）；d 支持状态/表达式动态生成，只允许 SVG path 命令与数字，必须以 M/m 开头",
+        "fields": [
+          {
+            "name": "d",
+            "kind": "any",
+            "description": "SVG path d 属性：静态字符串（必须以 M/m 开头）或 { state } / { expr } 动态路径表达式，如 \"M10 10 H60 V40 Z\"",
+            "required": true
+          },
+          {
+            "name": "fill",
+            "kind": "any",
+            "description": "填充色：颜色字符串（#rgb/#rrggbb/#rrggbbaa、rgb()/hsl()、颜色名、none/transparent/currentColor）、var(--ui-*) 变量、本地渐变引用 \"url(#gradientId)\"，或状态/表达式绑定对象 { state|expr, true, false, map? }"
+          },
+          {
+            "name": "stroke",
+            "kind": "any",
+            "description": "描边色（同 fill 规则，支持本地渐变 url(#gradientId) 与状态/表达式绑定）"
+          },
+          {
+            "name": "strokeWidth",
+            "kind": "any",
+            "description": "线宽 0–100，数字或状态/表达式绑定"
+          },
+          {
+            "name": "strokeDasharray",
+            "kind": "any",
+            "description": "虚线样式，如 \"5 4\" 或 \"none\"，也支持绑定"
+          },
+          {
+            "name": "strokeLinecap",
+            "kind": "any",
+            "description": "线端样式 butt/round/square，也支持绑定"
+          },
+          {
+            "name": "strokeLinejoin",
+            "kind": "any",
+            "description": "拐角样式 miter/round/bevel，也支持绑定"
+          },
+          {
+            "name": "opacity",
+            "kind": "any",
+            "description": "整体透明度 0–1，数字或状态/表达式绑定"
+          },
+          {
+            "name": "fillOpacity",
+            "kind": "any",
+            "description": "填充透明度 0–1，数字或状态/表达式绑定"
+          },
+          {
+            "name": "strokeOpacity",
+            "kind": "any",
+            "description": "描边透明度 0–1，数字或状态/表达式绑定"
+          },
+          {
+            "name": "transform",
+            "kind": "any",
+            "description": "SVG transform：只允许 translate/scale/rotate/skewX/skewY/matrix，如 \"translate(10,20) rotate(30)\"；也支持绑定"
+          },
+          {
+            "name": "rotate",
+            "kind": "any",
+            "description": "旋转角度（度，-3600–3600，支持状态/表达式绑定）；默认绕图形中心旋转"
+          },
+          {
+            "name": "rotateX",
+            "kind": "any",
+            "description": "旋转中心 x（可选，数字或状态/表达式绑定；不写时自动取图形中心）"
+          },
+          {
+            "name": "rotateY",
+            "kind": "any",
+            "description": "旋转中心 y（可选，数字或状态/表达式绑定；不写时自动取图形中心）"
+          },
+          {
+            "name": "clipPath",
+            "kind": "any",
+            "description": "可选：本地裁剪引用 \"url(#clipId)\"（引用 svg-defs 中的 svg-clipPath）或状态/表达式绑定对象"
+          },
+          {
+            "name": "transition",
+            "kind": "any",
+            "description": "可选：CSS 过渡动画对象 { duration: 1–5000(ms), easing?, delay?, properties? }；纯视觉过渡，不参与逻辑时钟"
+          },
+          {
+            "name": "drag",
+            "kind": "any",
+            "description": "可选受控拖拽：兼容单轴 { state, axis?: \"x\"|\"y\", min?, max?, step?, speed?, mode?: \"delta\"|\"absolute\" }；XY 双轴 { axis: \"xy\", xState, yState, xMin?, xMax?, yMin?, yMax?, xStep?, yStep?, speed?, mode? }；delta 按相对位移（起点锚定），absolute 写入指针 SVG 局部坐标"
+          },
+          {
+            "name": "onHover",
+            "kind": "actions",
+            "description": "可选：指针移入图形时执行白名单动作（支持条件、if/batch/clock）"
+          },
+          {
+            "name": "onHoverOut",
+            "kind": "actions",
+            "description": "可选：指针移出图形时执行白名单动作"
+          },
+          {
+            "name": "onClick",
+            "kind": "actions",
+            "description": "可选：点击图形执行白名单动作 set/toggle/add/reset/tick/if/batch/clock（也支持 action）；禁止任意 JS/其他事件"
+          },
+          {
+            "name": "dashFlow",
+            "kind": "any",
+            "description": "可选虚线流动动画（纯视觉，独立于逻辑时钟）：{ duration?: 1–10000ms（默认 800）, distance?: 1–500（默认 20，虚线偏移距离）, reverse?: boolean, easing?: linear/ease/ease-in/ease-out/ease-in-out, running?: boolean 或状态/表达式绑定 }"
+          }
+        ]
+      },
+      {
+        "type": "svg-text",
+        "category": "SVG 绘图",
+        "description": "SVG 图中文字标注；text 支持状态绑定文本；fontFamily 可写字体族或 var(--ui-font-family)",
+        "fields": [
+          {
+            "name": "x",
+            "kind": "any",
+            "description": "文字 x（数字或绑定）"
+          },
+          {
+            "name": "y",
+            "kind": "any",
+            "description": "文字 y（基线位置，数字或绑定）"
+          },
+          {
+            "name": "text",
+            "kind": "text",
+            "description": "文字内容（字符串/数字/布尔或状态绑定对象，支持 prefix/suffix）",
+            "required": true
+          },
+          {
+            "name": "fontSize",
+            "kind": "any",
+            "description": "字号 1–400，默认 13，支持绑定"
+          },
+          {
+            "name": "fontWeight",
+            "kind": "any",
+            "description": "字重 100–900 或 normal/bold/bolder/lighter，支持绑定"
+          },
+          {
+            "name": "fontFamily",
+            "kind": "any",
+            "description": "字体族，如 \"Microsoft YaHei\" 或 var(--ui-font-family)，支持绑定"
+          },
+          {
+            "name": "textAnchor",
+            "kind": "any",
+            "description": "水平对齐：start（默认）/middle/end，支持绑定"
+          },
+          {
+            "name": "dominantBaseline",
+            "kind": "any",
+            "description": "垂直对齐：auto/alphabetic/middle/central/hanging 等，支持绑定"
+          },
+          {
+            "name": "fill",
+            "kind": "any",
+            "description": "填充色：颜色字符串（#rgb/#rrggbb/#rrggbbaa、rgb()/hsl()、颜色名、none/transparent/currentColor）、var(--ui-*) 变量、本地渐变引用 \"url(#gradientId)\"，或状态/表达式绑定对象 { state|expr, true, false, map? }"
+          },
+          {
+            "name": "stroke",
+            "kind": "any",
+            "description": "描边色（同 fill 规则，支持本地渐变 url(#gradientId) 与状态/表达式绑定）"
+          },
+          {
+            "name": "strokeWidth",
+            "kind": "any",
+            "description": "线宽 0–100，数字或状态/表达式绑定"
+          },
+          {
+            "name": "strokeDasharray",
+            "kind": "any",
+            "description": "虚线样式，如 \"5 4\" 或 \"none\"，也支持绑定"
+          },
+          {
+            "name": "strokeLinecap",
+            "kind": "any",
+            "description": "线端样式 butt/round/square，也支持绑定"
+          },
+          {
+            "name": "strokeLinejoin",
+            "kind": "any",
+            "description": "拐角样式 miter/round/bevel，也支持绑定"
+          },
+          {
+            "name": "opacity",
+            "kind": "any",
+            "description": "整体透明度 0–1，数字或状态/表达式绑定"
+          },
+          {
+            "name": "fillOpacity",
+            "kind": "any",
+            "description": "填充透明度 0–1，数字或状态/表达式绑定"
+          },
+          {
+            "name": "strokeOpacity",
+            "kind": "any",
+            "description": "描边透明度 0–1，数字或状态/表达式绑定"
+          },
+          {
+            "name": "transform",
+            "kind": "any",
+            "description": "SVG transform：只允许 translate/scale/rotate/skewX/skewY/matrix，如 \"translate(10,20) rotate(30)\"；也支持绑定"
+          },
+          {
+            "name": "rotate",
+            "kind": "any",
+            "description": "旋转角度（度，-3600–3600，支持状态/表达式绑定）；默认绕图形中心旋转"
+          },
+          {
+            "name": "rotateX",
+            "kind": "any",
+            "description": "旋转中心 x（可选，数字或状态/表达式绑定；不写时自动取图形中心）"
+          },
+          {
+            "name": "rotateY",
+            "kind": "any",
+            "description": "旋转中心 y（可选，数字或状态/表达式绑定；不写时自动取图形中心）"
+          },
+          {
+            "name": "clipPath",
+            "kind": "any",
+            "description": "可选：本地裁剪引用 \"url(#clipId)\"（引用 svg-defs 中的 svg-clipPath）或状态/表达式绑定对象"
+          },
+          {
+            "name": "transition",
+            "kind": "any",
+            "description": "可选：CSS 过渡动画对象 { duration: 1–5000(ms), easing?, delay?, properties? }；纯视觉过渡，不参与逻辑时钟"
+          },
+          {
+            "name": "drag",
+            "kind": "any",
+            "description": "可选受控拖拽：兼容单轴 { state, axis?: \"x\"|\"y\", min?, max?, step?, speed?, mode?: \"delta\"|\"absolute\" }；XY 双轴 { axis: \"xy\", xState, yState, xMin?, xMax?, yMin?, yMax?, xStep?, yStep?, speed?, mode? }；delta 按相对位移（起点锚定），absolute 写入指针 SVG 局部坐标"
+          },
+          {
+            "name": "onHover",
+            "kind": "actions",
+            "description": "可选：指针移入图形时执行白名单动作（支持条件、if/batch/clock）"
+          },
+          {
+            "name": "onHoverOut",
+            "kind": "actions",
+            "description": "可选：指针移出图形时执行白名单动作"
+          },
+          {
+            "name": "onClick",
+            "kind": "actions",
+            "description": "可选：点击图形执行白名单动作 set/toggle/add/reset/tick/if/batch/clock（也支持 action）；禁止任意 JS/其他事件"
+          }
+        ]
+      },
+      {
+        "type": "svg-g",
+        "category": "SVG 绘图",
+        "description": "SVG 图形分组：children 放多个 svg-* 图形，可统一 fill/stroke/strokeWidth/opacity/transform/rotate，可整体绑定点击动作",
+        "fields": [
+          {
+            "name": "children",
+            "kind": "nodes",
+            "description": "分组内的 SVG 子节点数组（只能是 svg-* 节点或容器内别名）",
+            "required": true
+          },
+          {
+            "name": "fill",
+            "kind": "any",
+            "description": "整组填充色，可绑定"
+          },
+          {
+            "name": "stroke",
+            "kind": "any",
+            "description": "整组描边色，可绑定"
+          },
+          {
+            "name": "strokeWidth",
+            "kind": "any",
+            "description": "整组线宽 0–100，可绑定"
+          },
+          {
+            "name": "strokeDasharray",
+            "kind": "any",
+            "description": "整组虚线样式，如 \"5 4\"，可绑定"
+          },
+          {
+            "name": "opacity",
+            "kind": "any",
+            "description": "整组透明度 0–1，可绑定"
+          },
+          {
+            "name": "transform",
+            "kind": "any",
+            "description": "整组变换，如 \"translate(20,10)\"，可绑定"
+          },
+          {
+            "name": "rotate",
+            "kind": "any",
+            "description": "整组旋转角度（度），可绑定"
+          },
+          {
+            "name": "rotateX",
+            "kind": "any",
+            "description": "整组旋转中心 x（可选）"
+          },
+          {
+            "name": "rotateY",
+            "kind": "any",
+            "description": "整组旋转中心 y（可选）"
+          },
+          {
+            "name": "clipPath",
+            "kind": "any",
+            "description": "可选：整组裁剪引用 \"url(#clipId)\" 或状态/表达式绑定"
+          },
+          {
+            "name": "onClick",
+            "kind": "actions",
+            "description": "可选：点击整组执行白名单动作（含条件/if/batch/clock）"
+          },
+          {
+            "name": "onHover",
+            "kind": "actions",
+            "description": "可选：指针移入整组时执行白名单动作"
+          },
+          {
+            "name": "onHoverOut",
+            "kind": "actions",
+            "description": "可选：指针移出整组时执行白名单动作"
+          },
+          {
+            "name": "transition",
+            "kind": "any",
+            "description": "可选：CSS 过渡动画对象 { duration, easing?, delay?, properties? }"
+          },
+          {
+            "name": "drag",
+            "kind": "any",
+            "description": "可选：受控拖拽对象（单轴 state/axis x|y 或 XY xState/yState；mode delta|absolute；详见协议说明）"
+          }
+        ]
+      },
+      {
+        "type": "svg-arrow",
+        "category": "SVG 绘图",
+        "description": "便捷箭头组件：从 (x1,y1) 指向 (x2,y2)，自动生成箭头头部；颜色/坐标/旋转可绑定状态",
+        "fields": [
+          {
+            "name": "x1",
+            "kind": "any",
+            "description": "起点 x（数字或绑定）"
+          },
+          {
+            "name": "y1",
+            "kind": "any",
+            "description": "起点 y"
+          },
+          {
+            "name": "x2",
+            "kind": "any",
+            "description": "终点 x"
+          },
+          {
+            "name": "y2",
+            "kind": "any",
+            "description": "终点 y"
+          },
+          {
+            "name": "stroke",
+            "kind": "any",
+            "description": "箭头颜色（颜色字符串/var(--ui-*)/本地渐变 url(#id)/绑定对象）"
+          },
+          {
+            "name": "color",
+            "kind": "any",
+            "description": "stroke 的别名（箭头颜色）"
+          },
+          {
+            "name": "strokeWidth",
+            "kind": "any",
+            "description": "线宽 0–100，默认 2，可绑定"
+          },
+          {
+            "name": "strokeDasharray",
+            "kind": "any",
+            "description": "虚线样式，如 \"5 4\"，可绑定"
+          },
+          {
+            "name": "opacity",
+            "kind": "any",
+            "description": "透明度 0–1，可绑定"
+          },
+          {
+            "name": "headSize",
+            "kind": "any",
+            "description": "箭头头部大小 1–200，默认 10，可绑定"
+          },
+          {
+            "name": "dashed",
+            "kind": "boolean",
+            "description": "是否虚线（5 4）"
+          },
+          {
+            "name": "transform",
+            "kind": "any",
+            "description": "变换字符串（translate/scale/rotate/skewX/skewY/matrix），可绑定"
+          },
+          {
+            "name": "rotate",
+            "kind": "any",
+            "description": "旋转角度（度），可绑定；默认绕中点旋转"
+          },
+          {
+            "name": "rotateX",
+            "kind": "any",
+            "description": "旋转中心 x（可选）"
+          },
+          {
+            "name": "rotateY",
+            "kind": "any",
+            "description": "旋转中心 y（可选）"
+          },
+          {
+            "name": "clipPath",
+            "kind": "any",
+            "description": "可选：裁剪引用 \"url(#clipId)\" 或绑定"
+          },
+          {
+            "name": "onClick",
+            "kind": "actions",
+            "description": "可选点击动作（白名单 set/toggle/add/reset/tick/if/batch/clock）"
+          },
+          {
+            "name": "onHover",
+            "kind": "actions",
+            "description": "可选：指针移入时执行白名单动作"
+          },
+          {
+            "name": "onHoverOut",
+            "kind": "actions",
+            "description": "可选：指针移出时执行白名单动作"
+          },
+          {
+            "name": "transition",
+            "kind": "any",
+            "description": "可选：CSS 过渡动画对象"
+          },
+          {
+            "name": "drag",
+            "kind": "any",
+            "description": "可选：受控拖拽对象（单轴或 XY、delta 或 absolute）"
+          },
+          {
+            "name": "dashFlow",
+            "kind": "any",
+            "description": "可选虚线流动动画（纯视觉，独立于逻辑时钟）：{ duration?: 1–10000ms（默认 800）, distance?: 1–500（默认 20，虚线偏移距离）, reverse?: boolean, easing?: linear/ease/ease-in/ease-out/ease-in-out, running?: boolean 或状态/表达式绑定 }"
+          }
+        ]
+      },
+      {
+        "type": "svg-grid",
+        "category": "SVG 绘图",
+        "description": "绘图辅助网格：在 svg 内画竖线/横线背景，可配合 svg-line/polyline 画波形或坐标图",
+        "fields": [
+          {
+            "name": "x",
+            "kind": "any",
+            "description": "网格左上 x，默认 0（数字或绑定）"
+          },
+          {
+            "name": "y",
+            "kind": "any",
+            "description": "网格左上 y，默认 0"
+          },
+          {
+            "name": "width",
+            "kind": "any",
+            "description": "网格宽度 0–100000，默认 320"
+          },
+          {
+            "name": "height",
+            "kind": "any",
+            "description": "网格高度 0–100000，默认 200"
+          },
+          {
+            "name": "columns",
+            "kind": "any",
+            "description": "列数（整数 1–100，默认 10）"
+          },
+          {
+            "name": "rows",
+            "kind": "any",
+            "description": "行数（整数 1–100，默认 8）"
+          },
+          {
+            "name": "stroke",
+            "kind": "any",
+            "description": "网格线颜色（颜色/var(--ui-*)/绑定），默认 var(--ui-border-strong)"
+          },
+          {
+            "name": "strokeWidth",
+            "kind": "any",
+            "description": "网格线宽 0–100，默认 1"
+          },
+          {
+            "name": "opacity",
+            "kind": "any",
+            "description": "网格透明度 0–1，默认 0.45"
+          },
+          {
+            "name": "transform",
+            "kind": "any",
+            "description": "网格变换字符串，可绑定"
+          },
+          {
+            "name": "rotate",
+            "kind": "any",
+            "description": "网格旋转角度（度），可绑定"
+          },
+          {
+            "name": "rotateX",
+            "kind": "any",
+            "description": "旋转中心 x（可选）"
+          },
+          {
+            "name": "rotateY",
+            "kind": "any",
+            "description": "旋转中心 y（可选）"
+          },
+          {
+            "name": "clipPath",
+            "kind": "any",
+            "description": "可选：裁剪引用 \"url(#clipId)\" 或绑定"
+          },
+          {
+            "name": "transition",
+            "kind": "any",
+            "description": "可选：CSS 过渡动画对象"
+          },
+          {
+            "name": "drag",
+            "kind": "any",
+            "description": "可选：受控拖拽对象（单轴或 XY、delta 或 absolute）"
+          },
+          {
+            "name": "onHover",
+            "kind": "actions",
+            "description": "可选：指针移入时执行白名单动作"
+          },
+          {
+            "name": "onHoverOut",
+            "kind": "actions",
+            "description": "可选：指针移出时执行白名单动作"
+          }
+        ]
+      },
+      {
+        "type": "svg-defs",
+        "category": "SVG 绘图",
+        "description": "SVG 本地定义容器：放渐变（svg-linearGradient/svg-radialGradient）、裁剪（svg-clipPath）与可复用符号（svg-symbol），不直接绘制；引用只用本地 url(#id) 或 svg-use.ref=\"#id\"，禁止外部资源",
+        "fields": [
+          {
+            "name": "children",
+            "kind": "nodes",
+            "description": "定义节点数组：svg-linearGradient / svg-radialGradient / svg-clipPath / svg-symbol，至少 1 个",
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": "svg-linearGradient",
+        "category": "SVG 绘图",
+        "description": "受限线性渐变定义（必须放在 svg-defs 内，仅本地使用）：通过 fill/stroke: \"url(#渐变id)\" 引用；至少 1 个 svg-stop",
+        "fields": [
+          {
+            "name": "id",
+            "kind": "string",
+            "description": "渐变唯一 id（字母开头，仅字母数字 _ -，≤64 字符）",
+            "required": true
+          },
+          {
+            "name": "x1",
+            "kind": "any",
+            "description": "起点 x，支持数字（0–1 或用户坐标）或百分比字符串 \"0%\"",
+            "required": true
+          },
+          {
+            "name": "y1",
+            "kind": "any",
+            "description": "起点 y",
+            "required": true
+          },
+          {
+            "name": "x2",
+            "kind": "any",
+            "description": "终点 x",
+            "required": true
+          },
+          {
+            "name": "y2",
+            "kind": "any",
+            "description": "终点 y",
+            "required": true
+          },
+          {
+            "name": "gradientUnits",
+            "kind": "string",
+            "description": "可选：objectBoundingBox（默认）或 userSpaceOnUse",
+            "values": [
+              "objectBoundingBox",
+              "userSpaceOnUse"
+            ]
+          },
+          {
+            "name": "spreadMethod",
+            "kind": "string",
+            "description": "可选：pad（默认）/reflect/repeat",
+            "values": [
+              "pad",
+              "reflect",
+              "repeat"
+            ]
+          },
+          {
+            "name": "children",
+            "kind": "nodes",
+            "description": "svg-stop 数组（1–20 个）",
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": "svg-radialGradient",
+        "category": "SVG 绘图",
+        "description": "受限径向渐变定义（必须放在 svg-defs 内，仅本地使用）：通过 fill/stroke: \"url(#渐变id)\" 引用；至少 1 个 svg-stop",
+        "fields": [
+          {
+            "name": "id",
+            "kind": "string",
+            "description": "渐变唯一 id（字母开头，≤64 字符）",
+            "required": true
+          },
+          {
+            "name": "cx",
+            "kind": "any",
+            "description": "圆心 x（默认 0.5 或 \"50%\"）"
+          },
+          {
+            "name": "cy",
+            "kind": "any",
+            "description": "圆心 y"
+          },
+          {
+            "name": "r",
+            "kind": "any",
+            "description": "半径"
+          },
+          {
+            "name": "fx",
+            "kind": "any",
+            "description": "焦点 x，可选"
+          },
+          {
+            "name": "fy",
+            "kind": "any",
+            "description": "焦点 y，可选"
+          },
+          {
+            "name": "gradientUnits",
+            "kind": "string",
+            "description": "可选：objectBoundingBox（默认）或 userSpaceOnUse",
+            "values": [
+              "objectBoundingBox",
+              "userSpaceOnUse"
+            ]
+          },
+          {
+            "name": "spreadMethod",
+            "kind": "string",
+            "description": "可选：pad（默认）/reflect/repeat",
+            "values": [
+              "pad",
+              "reflect",
+              "repeat"
+            ]
+          },
+          {
+            "name": "children",
+            "kind": "nodes",
+            "description": "svg-stop 数组（1–20 个）",
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": "svg-stop",
+        "category": "SVG 绘图",
+        "description": "渐变色标（只能作为 svg-linearGradient / svg-radialGradient 的子节点）",
+        "fields": [
+          {
+            "name": "offset",
+            "kind": "any",
+            "description": "色标位置：0–1 数字或百分比字符串 \"0%\"–\"100%\""
+          },
+          {
+            "name": "stopColor",
+            "kind": "any",
+            "description": "颜色（#rgb/#rrggbb/#rrggbbaa、rgb()/hsl()、颜色名、var(--ui-*)，不允许 url()），支持状态/表达式绑定"
+          },
+          {
+            "name": "stopOpacity",
+            "kind": "any",
+            "description": "透明度 0–1，支持绑定"
+          }
+        ]
+      },
+      {
+        "type": "svg-clipPath",
+        "category": "SVG 绘图",
+        "description": "受限裁剪区域定义（必须放在 svg-defs 内，仅本地使用）：图形等通过 clipPath: \"url(#裁剪id)\" 引用；裁剪形状不直接渲染",
+        "fields": [
+          {
+            "name": "id",
+            "kind": "string",
+            "description": "裁剪唯一 id（字母开头，≤64 字符）",
+            "required": true
+          },
+          {
+            "name": "children",
+            "kind": "nodes",
+            "description": "裁剪形状数组（1–100 个可绘制图形；不能放 svg-use/svg-defs）",
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": "svg-symbol",
+        "category": "SVG 绘图",
+        "description": "可复用局部图形符号定义（必须放在 svg-defs 内）：定义一次图形，通过 svg-use 引用；符号内不能嵌套 svg-defs/svg-use 防止递归；符号内节点不直接响应事件，交互写在 svg-use 或普通图形上",
+        "fields": [
+          {
+            "name": "id",
+            "kind": "string",
+            "description": "符号唯一 id（字母开头，≤64 字符）",
+            "required": true
+          },
+          {
+            "name": "viewBox",
+            "kind": "string",
+            "description": "可选：符号自身坐标系 \"minX minY width height\"（宽高必须 >0）"
+          },
+          {
+            "name": "children",
+            "kind": "nodes",
+            "description": "符号内容图形节点数组（1–200 个；支持 repeat；不能放 svg-defs/svg-use）",
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": "svg-use",
+        "category": "SVG 绘图",
+        "description": "复用 svg-symbol：在可见位置引用一个本地符号，可设置 x/y/width/height、填充描边、透明度、变换、裁剪、过渡、事件与拖拽",
+        "fields": [
+          {
+            "name": "ref",
+            "kind": "string",
+            "description": "要引用的 svg-symbol id：写 \"#symbolId\" 或 \"symbolId\"（必须存在于同一个 svg-defs 中）",
+            "required": true
+          },
+          {
+            "name": "x",
+            "kind": "any",
+            "description": "放置 x（默认 0，可绑定）"
+          },
+          {
+            "name": "y",
+            "kind": "any",
+            "description": "放置 y（默认 0，可绑定）"
+          },
+          {
+            "name": "width",
+            "kind": "any",
+            "description": "可选宽度（正数），可绑定"
+          },
+          {
+            "name": "height",
+            "kind": "any",
+            "description": "可选高度（正数），可绑定"
+          },
+          {
+            "name": "fill",
+            "kind": "any",
+            "description": "填充色/本地渐变/绑定，可选"
+          },
+          {
+            "name": "stroke",
+            "kind": "any",
+            "description": "描边色/本地渐变/绑定，可选"
+          },
+          {
+            "name": "strokeWidth",
+            "kind": "any",
+            "description": "线宽 0–100，可绑定"
+          },
+          {
+            "name": "opacity",
+            "kind": "any",
+            "description": "透明度 0–1，可绑定"
+          },
+          {
+            "name": "fillOpacity",
+            "kind": "any",
+            "description": "填充透明度 0–1，可绑定"
+          },
+          {
+            "name": "strokeOpacity",
+            "kind": "any",
+            "description": "描边透明度 0–1，可绑定"
+          },
+          {
+            "name": "transform",
+            "kind": "any",
+            "description": "变换字符串，可绑定"
+          },
+          {
+            "name": "rotate",
+            "kind": "any",
+            "description": "旋转角度（度），可绑定"
+          },
+          {
+            "name": "rotateX",
+            "kind": "any",
+            "description": "旋转中心 x（可选）"
+          },
+          {
+            "name": "rotateY",
+            "kind": "any",
+            "description": "旋转中心 y（可选）"
+          },
+          {
+            "name": "clipPath",
+            "kind": "any",
+            "description": "可选：裁剪引用 \"url(#clipId)\" 或绑定"
+          },
+          {
+            "name": "onClick",
+            "kind": "actions",
+            "description": "可选：点击实例执行白名单动作（含 if/batch/clock）"
+          },
+          {
+            "name": "onHover",
+            "kind": "actions",
+            "description": "可选：指针移入实例时执行白名单动作"
+          },
+          {
+            "name": "onHoverOut",
+            "kind": "actions",
+            "description": "可选：指针移出实例时执行白名单动作"
+          },
+          {
+            "name": "transition",
+            "kind": "any",
+            "description": "可选：CSS 过渡动画对象"
+          },
+          {
+            "name": "drag",
+            "kind": "any",
+            "description": "可选：受控拖拽对象（单轴或 XY、delta 或 absolute）"
+          }
+        ]
+      },
+      {
+        "type": "repeat",
+        "category": "逻辑 / 循环",
+        "description": "循环渲染：按数量 count 或数据源 data 重复渲染 template（或 children）；可在普通容器或 svg 容器中使用（在 svg 内 template 必须是 svg-* 图形节点）；每个实例通过 index/item 局部变量可在 {expr} 中计算坐标、内容等；局部变量只读",
+        "fields": [
+          {
+            "name": "count",
+            "kind": "any",
+            "description": "重复次数（0–500 整数），数字或 { state } / { expr } 绑定；与 data 二选一"
+          },
+          {
+            "name": "data",
+            "kind": "any",
+            "description": "数据源：数组或对象（对象按值遍历）；状态键名字符串或 { state } / { expr } 绑定；与 count 二选一"
+          },
+          {
+            "name": "template",
+            "kind": "nodes",
+            "description": "要重复的节点模板：一个节点对象或 1–50 个节点数组（SVG 容器内 repeat 的 template 只能是 svg-* 节点）",
+            "required": true
+          },
+          {
+            "name": "children",
+            "kind": "nodes",
+            "description": "template 的别名（与 template 二选一，不能同时写）"
+          },
+          {
+            "name": "index",
+            "kind": "string",
+            "description": "当前下标局部变量名，默认 \"i\"（不能与 item 同名或使用保留字）"
+          },
+          {
+            "name": "item",
+            "kind": "string",
+            "description": "当前项局部变量名，默认 \"item\"（data 模式下为当前值，count 模式下等于 i）"
+          }
+        ]
+      }
+    ],
+    "limits": {
+      "maxNodes": 800,
+      "maxDepth": 30,
+      "maxLocalComponentIdLength": 80,
+      "maxManifestBytes": 131072,
+      "maxHtmlBytes": 4194304,
+      "maxTimers": 12,
+      "minTimerIntervalMs": 50,
+      "maxTimerIntervalMs": 60000,
+      "maxRepeatItems": 500,
+      "maxRepeatTemplateNodes": 50,
+      "maxExpressionLength": 600,
+      "maxRenderedNodesPerComponent": 2500,
+      "maxExpressionEvaluationsPerRender": 4000,
+      "maxExpressionStepsPerRender": 300000,
+      "maxDerivedSteps": 150000,
+      "maxActionsPerDispatch": 128,
+      "maxActionDepth": 4,
+      "maxActionExpressionEvaluations": 256,
+      "maxActionExpressionSteps": 120000,
+      "maxActionCompositeDepth": 4,
+      "maxClockIntervalMs": 2000,
+      "minClockIntervalMs": 16,
+      "maxClockDeltaMs": 5000,
+      "maxDataArrayItems": 500,
+      "maxDataObjectKeys": 60,
+      "maxDataStringLength": 4000,
+      "maxHistoryLimit": 200,
+      "maxHigherOrderItems": 500,
+      "maxDiagnostics": 24,
+      "maxDiagnosticsDisplay": 8
+    },
+    "diagnostics": {
+      "kinds": {
+        "protocol": "协议校验错误（JSON 解析/节点字段/属性白名单/范围/表达式语法/派生依赖校验）",
+        "expression": "表达式错误（表达式语法、未知变量、循环依赖、类型/派生错误等）",
+        "runtime": "运行时错误（表达式求值失败、派生运行时失败、动作失败、定时器/拖拽等运行时异常）",
+        "resource": "资源限制（表达式步数/次数预算、动作数量/深度预算、实际渲染节点预算）"
+      },
+      "format": "每个诊断包含 kind（protocol/expression/runtime/resource）、code（错误码）、message（说明，便于 AI 定位修复）、可选 path（节点路径，如 $.children[0].text.expr、derived.bad、actions[0]、timers[0].interval）与 property（属性名，如 expr、value、onMouseOver）",
+      "errorCard": "配置错误卡片会显示错误类型、错误码、节点路径、属性与修复提示，并在 DOM 上提供 data-error-kind / data-error-code / data-error-path / data-error-property；运行时错误显示在组件顶部诊断面板（data-diagnostic-kind/code/path/property），只影响当前组件",
+      "isolation": "derived 单个派生失败只标记该键及其依赖，不影响无关派生；动作表达式失败/返回 undefined/非有限数字时保留原 state 并记录诊断；条件动作/if 分支失败只保留失败前已成功的修改；batch 批量中任一子动作失败则整批回滚到批量前状态；clock 无配置/非法速度/非法步长记录诊断不崩溃；组件渲染异常由局部 ErrorBoundary 隔离；嵌套 repeat 超过实际渲染节点预算时截断后续节点并报 RENDER_NODE_BUDGET_EXCEEDED，不拖垮整篇文档",
+      "commonCodes": [
+        "INVALID_JSON / ROOT_NOT_OBJECT / COMPONENT_AND_TYPE / INVALID_TYPE",
+        "EXPR_SYNTAX / EXPR_UNKNOWN_VAR / EXPR_CYCLE / EXPR_EVAL / EXPR_NONFINITE / EXPR_BUDGET",
+        "ACTION_UNDEFINED_VALUE / ACTION_NONFINITE_VALUE / ACTION_INVALID_INCREMENT / ACTION_BUDGET_EXCEEDED / ACTION_DEPTH_EXCEEDED / ACTION_TICK_OUT_OF_RANGE",
+        "ACTION_INVALID_STATE_PATH / ACTION_MISSING_BRANCH / CLOCK_NOT_CONFIGURED / CLOCK_INVALID_SPEED / CLOCK_INVALID_STEP / CLOCK_INVALID_CONFIG",
+        "TIMER_INVALID_INTERVAL / RENDER_NODE_BUDGET_EXCEEDED / RENDER_EXCEPTION"
+      ]
+    },
+    "stateAndActions": {
+      "state": "根对象可带 state 对象（可存数字/字符串/布尔/数组/对象）；同一组件实例内状态隔离，主题切换不重置状态，切模式/重新打开重置（持久化后续版本再做）",
+      "derived": "根对象可带 derived 对象：{ \"iMa\": \"u / r * 1000\", \"label\": \"{ a: 1, b: 2 }\" }，值为受限表达式字符串，按依赖自动计算并可被后续节点/动作引用；不能与 state 重名，禁止循环依赖；v0.12.1 起单个派生运行时失败只影响该键及依赖它的键，其余派生继续计算",
+      "expressions": "支持受限表达式字符串（写在绑定对象 { expr: \"...\" }、visibleWhen.expr、when.expr、derived 值、动作 value: { expr: \"...\" }、map/filter/sort 子表达式中）：数字/字符串/布尔/null、数组字面量 []、对象字面量 { key: value }、成员访问 obj.key / arr[i] / arr.length、算术 + - * / % **、比较、逻辑 && ||、位运算 & | ^ ~ << >>、三元 ?:；函数白名单 sin cos tan asin acos atan atan2 sqrt abs pow exp log log10 floor ceil round sign min max clamp lerp hypot sum avg average len format keys values contains pick range（基础）+ append concat slice removeAt setAt setProp map filter sort join split history（v0.13 数据操作，返回新数组/对象不改原值）；常量 pi/e；不使用 eval / new Function，禁止任意 JS/宿主访问；所有求值与高阶函数共享步数/次数预算，非有限结果抛 EXPR_NONFINITE",
+      "bind": "控件用 bind 绑定 state 键名；绑定对象可用 { state, map?, true?, false?, prefix?, suffix?, digits? } 或 { expr, ... } 二选一；不写 bind 时只使用实例内部 local 状态；tabs 不写 bind 时使用自动内部状态",
+      "dynamicBinding": "v0.13 统一属性绑定：可绑定字段——slider/input/progress 的 min/max/step/value/unit/maxLength/placeholder/showValue/disabled，button/icon/badge/alert 的 variant/size/fullWidth/disabled/strokeWidth/text，row/column/grid 的 gap/wrap/columns，divider.orientation，switch/checkbox 的 checked/disabled，select/segmented/tabs 的 value/disabled，statistic 的 value/prefix/suffix，以及 SVG 数值/颜色/坐标/尺寸/路径/文字属性与 visiblWhen/动作 value；不支持动态绑定的字段（如 iconPosition、inputType、align、justify、options、name 等）在校验期明确拒绝，不会静默忽略",
+      "actions": [
+        "set",
+        "toggle",
+        "add",
+        "reset",
+        "tick",
+        "if",
+        "batch",
+        "clock"
+      ],
+      "actionNotes": "set 写值（value 可为 { expr }；state 支持 a.b / items[0].x 局部状态路径）；toggle 翻转布尔；add 数字加减可带 min/max；reset 恢复初始 state（带 state 可重置键或路径）；tick 手动单步执行 timers 的 onTick（value 可选定时器下标；不能嵌套在任何 timers.onTick 内）；v0.13 复合动作——when：任何动作可带条件（布尔或 visibleWhen 条件对象/expr），false 静默跳过、求值失败记诊断并跳过；if：{ op:\"if\", when, then:[...], else?:[...] } 分支；batch：{ op:\"batch\", actions:[...] } 在草稿状态上顺序执行子动作，全部成功才一次性提交，任一失败/预算中止则整批回滚；clock：{ op:\"clock\", command:\"play\"|\"pause\"|\"toggle\"|\"step\"|\"reset\", value? } 控制统一逻辑时钟（step 可带正数 0–100000 或 {expr} 逻辑毫秒）；顺序动作数组逐个执行，后面的动作看到前面成功后的最新状态；复合嵌套深度 ≤4（含 tick/batch/if 递归），每次派发 ≤128 动作且共享动作表达式预算；动作表达式失败/返回 undefined/非有限数字时失败动作保留原状态并记录诊断",
+      "timers": "根对象可带 timers 数组（最多 12 个）：{ interval: 50–60000 或 {state}/{expr}, runWhen?: boolean 或 {state}/{expr,...}, onTick: 动作对象/数组 }；runWhen 只写 {state:\"running\"} 时按布尔真值判断；只在启用时按 interval 运行，组件卸载/切换时清理；任何层级的 onTick 都不能包含 tick 动作；timers 是粗粒度 UI 回调，不是高精度硬件时钟，连续时间推进优先用逻辑时钟 clock",
+      "clock": "根对象可带统一逻辑时钟 clock：{ time: 逻辑时间状态键, running: 运行布尔状态键, dt?: 时间增量状态键, speed?: 倍速状态键, interval?: 16–2000ms（默认 16/模拟步长）, maxDelta?: 1–5000ms（钳制真实帧间隔）, step?: 单步逻辑毫秒（默认 16） }；time/running 必填并在 state 声明；dt/speed 若写也需存在；time/running/dt/speed 不能指向同一键；运行时用 performance.now 实测 elapsed 并按 speed 缩放、maxDelta 钳制后先更新 time/dt 再推进其他模拟；clock 动作控制 play/pause/toggle/step/reset（reset 清零 time/dt 不改 running）；逻辑时钟与视觉过渡分离：clock 只管逻辑模拟状态，transition 是纯 CSS 视觉过渡，timers 是粗粒度 UI 回调，三者不互相替代",
+      "noExpressions": "不支持任意 JavaScript、eval、Function、模板字符串执行、网络请求或访问宿主/系统；只支持上述受限表达式引擎与白名单动作",
+      "visibleWhen": "支持 { state, equals?, notEquals?, in?, truthy?, falsy? } 或 { expr: \"条件表达式\" } 条件显隐；动作 when 复用同一条件格式（也接受布尔值）",
+      "boundText": "文本/数字字段支持 { state, map?, true?, false?, prefix?, suffix?, digits? } 或 { expr, ... } 绑定；digits 为 0–10 位小数；null 字面量可用于表达式返回值",
+      "repeat": "repeat 节点按 count 或 data 重复渲染 template/children；普通容器和 svg 容器都可用；index/item 是只读局部变量（可在 {expr} 中引用；作为状态名绑定只在节点属性表达式中使用，不能作为 bind 目标）",
+      "transition": "节点支持 transition 对象 { duration: 1–5000(ms), easing?, delay?, properties? } 做纯 CSS 视觉过渡（SVG 图形颜色/描边/透明度/变换等；不写 properties 时默认 all）；不推进逻辑时间",
+      "events": "SVG 图形支持 onClick/action、onHover、onHoverOut 白名单动作与 drag 受控拖拽；drag 兼容旧单轴 { state, axis:\"x\"|\"y\", min?, max?, step?, speed? }，v0.13 支持 XY 双轴 { axis:\"xy\", xState, yState, xMin?, xMax?, yMin?, yMax?, xStep?, yStep?, speed? } 与 mode:\"delta\"（起点锚定相对位移，默认）|\"absolute\"（写入指针的 SVG 局部坐标）；拖拽坐标用 getScreenCTM 逆矩阵换算，缩放/平移后仍准确，pointerup/pointercancel/blur/卸载清理监听；svg 容器支持 zoom（anchor:\"center\" 中心缩放或 anchor:\"pointer\" 指针锚点缩放，需 centerX/centerY 保存中心路径）与 pan（{ xState, yState, speed?, minX?, maxX?, minY?, maxY? } 拖动背景平移 viewBox 中心，忽略带 data-md-ui-drag 的图形）；只能修改 state，不执行任意事件代码",
+      "dataBinding": "state/表达式中的数组或对象可被 repeat data、table.rows 数据绑定、表达式下标/成员访问、keys/values/contains/pick 等使用；v0.13 新增不可变数据函数：append(arr,...items) concat(...arrs) slice(arr|str,start,end?) removeAt(arr,idx) setAt(arr,idx,val) setProp(obj,key,val) map(arr,itemName,exprStr) filter(arr,itemName,exprStr) sort(arr,itemName,keyExprStr)（sort 按 keyExpr 计算数字或字符串键并稳定升序排序） join(arr,sep?) split(str,sep?,limit?) history(arr|undefined,value,limit?)；容量限制数组 ≤500 项、对象 ≤60 键、字符串 ≤4000、history ≤200；map/filter/sort 传入的 itemName 是子表达式局部变量名，子表达式共享表达式预算，不开放任意 JS；状态机可用对象字面量转移表 + pick/setProp + visibleWhen + clock/timers 表达",
+      "svgDefinitions": "v0.13 SVG 本地定义（必须放在 svg-defs 内）：svg-linearGradient（x1/y1/x2/y2 + 1–20 svg-stop）、svg-radialGradient（cx/cy/r/fx/fy + svg-stop）、svg-clipPath（形状子节点）、svg-symbol（可复用局部图形，支持 viewBox）；用 fill/stroke:\"url(#渐变id)\"、clipPath:\"url(#裁剪id)\"（也支持绑定对象）、svg-use ref:\"#符号id\" 引用，id 仅字母开头字母数字_-且同组件内唯一；禁止 href/外部 url/滤镜/mask/pattern；定义内节点不直接渲染交互，事件/拖拽写在 svg-use 或普通图形上；虚线流动用 dashFlow:{duration,distance,reverse?,easing?,running?}（running 可绑定），纯视觉 CSS 动画独立于逻辑时钟；path.d 与 points 支持状态/表达式动态生成；所有图形支持 transform/rotate/rotateX/rotateY 与 clipPath"
+    },
+    "jsonSchema": "docs/generated/ream-ui.schema.json",
+    "icons": {
+      "manifest": "docs/generated/ream-icons.json",
+      "count": 88,
+      "usage": "{ \"type\": \"icon\", \"name\": \"cpu\", \"size\": \"md\", \"color\": \"accent\" }；button 可加 \"icon\": \"power\""
+    }
+  },
+  "localHtmlComponents": {
+    "fence": "ream-ui",
+    "legacyFence": "mdtool-ui",
+    "rootRule": "JSON 根对象含 component 与 props 即本地 HTML 沙箱组件",
+    "lookup": "<文档所在目录>/components/<component>/manifest.json + index.html",
+    "manifestShape": "{ id, name, version, description?, height?, props? }",
+    "security": {
+      "sandbox": "sandbox=\"allow-scripts\"（绝不给 allow-same-origin）",
+      "csp": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'",
+      "themeSync": "宿主注入 --ui-* token；主题变化通过 postMessage({type:\"ream:theme\", tokens}) 同步（同时发旧 mdtool:theme 兼容），不重建 iframe",
+      "resize": "仅接受组件发来的 ream:resize（兼容旧 mdtool:resize）高度消息（80–1200）",
+      "localOnly": "只读取文档同目录 components/<id>/，不做联网组件库、全局组件库或 zip 管理页"
+    },
+    "propsInjection": "iframe 内通过 window.__REAM_PROPS__（兼容 window.__MDTOOL_PROPS__）读取合并后的 props（manifest 默认值 < 文档 props）",
+    "availableExample": [
+      "samples/components/gpio-led",
+      "samples/components/gpio-button-pullup"
+    ]
+  },
+  "visualTeaching": {
+    "principle": "先做教学内容设计，再选实现方式：知识讲解的目标是让读者看懂原理，不要默认生成 card + text + switch + alert 的纯文字控件；交互必须服务于观察原理。",
+    "declarativeScope": "声明式 UI 包含基础 UI/复合节点和 SVG 绘图/定义节点（svg 容器 + svg-rect/circle/ellipse/line/polyline/polygon/path/text/g/arrow/grid/use，以及 svg-defs 内的 linearGradient/radialGradient/stop/clipPath/symbol，svg 内也接受无前缀别名）；可以画芯片结构、框图、电路和坐标系并用 state/表达式绑定颜色/坐标/尺寸/透明度/文字/旋转、条件显隐、动态 path/points；v0.13 可用 repeat 批量生成、derived/受限表达式与数据操作计算、条件动作/批量动作、统一逻辑时钟做连续/单步模拟、XY 拖拽与画布平移/指针锚点缩放、本地受限渐变/裁剪/符号复用与虚线流动动画；SVG 属性严格白名单与范围校验，禁止 script/foreignObject/href/style/外部资源和任意事件；但仍没有参数化专业组件（chip/pinout/register/waveform/state-machine 等），也没有脚本、滤镜、逐帧动画",
+    "staticVisual": "涉及硬件结构、内部原理、模块关系、数据流向、电路图、框图、流程图时，优先用声明式 svg 节点绘制（可随主题/状态变化、可直接交互）；较复杂的静态插图也可以画成 SVG 文件保存到文档同目录 assets/，正文用 Markdown 图片语法 ![说明](./assets/xxx.svg) 引用；图中标注信号名、元件、方向、单位和状态。",
+    "dynamicVisual": "涉及电平变化、时序、通信协议、开关通断、状态切换、引脚复用、寄存器位域等动态原理时，简单场景优先用声明式 svg + 状态/表达式绑定（fill/stroke/opacity/坐标/尺寸/文字/d/points/visibleWhen）、repeat 循环生成重复结构、derived/数据操作动态计算（含 map/filter/sort/history 等）、统一逻辑时钟 clock + clock 动作（play/pause/step/reset 与倍速）或 timers + tick 做时间推进、transition 做平滑视觉过渡、XY 拖拽/画布平移/指针缩放做交互、svg-defs 渐变/裁剪/符号复用与 dashFlow 表现流动信号；操作入口可用图形 onClick/onHover/onHoverOut/drag、条件动作 if/batch 原子更新多状态、控件或按钮触发白名单动作；需要复杂动画/Canvas 逐帧/算法仿真时用本地 HTML 沙箱组件：<文档目录>/components/<id>/manifest.json + index.html，内联 SVG/Canvas + 原生 JS 绘制；两者都要让操作直接改变图形本身（线路通断、颜色、电平、波形、数值），而不是只切换说明文字。",
+    "combination": "普通正文、表格、代码、公式、声明式 svg、静态 SVG 文件、动态 HTML 沙箱组件、声明式控制面板/Quiz 合理混合；静态图能用声明式 svg 表达就不必做 HTML 动画，避免为了交互而交互。",
+    "antiPatterns": [
+      "用 card + text + switch + alert 讲推挽/开漏、上拉下拉、按键消抖等需要电路图或波形的原理",
+      "交互组件只改变文字、标签或卡片颜色，不改变图形本身",
+      "把本应画成结构图、电路图、框图、流程图、时序图的章节全部写成文字或表格",
+      "编造不存在的 svg-* 节点/属性，或试图用声明式 svg 做任意脚本、滤镜、逐帧动画（复杂仿真请用 HTML 沙箱）",
+      "应该用 repeat + {expr} 生成 40 个引脚/16 位寄存器/波形坐标，却逐个复制几十个几乎相同的 JSON 节点",
+      "应该用 derived/表达式计算电压、电流、占空比、位运算，却把答案预生成成有限档位映射表",
+      "为了“可交互”把普通表格或说明硬改成按钮列表；静态图可以说明时不必做动态组件",
+      "把逻辑时钟当成高精度硬件时钟，或用 CSS transition / dashFlow 代替真正的状态模拟推进",
+      "在 svg-defs 定义节点上写交互事件，或引用外部 url(#) 以外的资源（渐变/裁剪/符号必须本地 id）"
+    ],
+    "checklist": [
+      "每个需要图示的知识点是否有对应的声明式 svg、assets/*.svg 或 HTML 沙箱动态图？",
+      "交互组件的操作是否真的改变图形（路径、开关、颜色、波形、位置、数值），而不只是换文案？",
+      "所有图形是否标注了信号名、电压、单位、方向、引脚名和当前状态？",
+      "重复结构是否用 repeat 生成、动态量是否用 derived/{expr} 计算，避免预生成大量静态节点或映射表？",
+      "需要自动运行/单步/连续变化时是否使用 clock（逻辑时钟）+ clock 动作、或 timers + tick + transition（复杂场景用 HTML 沙箱）？",
+      "多状态联动是否用 batch 原子更新或 if 条件分支，避免中间态错误？重复计算是否用数据操作（map/filter/sort/history）与表达式而不是预生成静态数据？",
+      "SVG 定义（渐变/裁剪/符号）是否放在 svg-defs、只引用本地 id、事件写在可见图形/svg-use 上？需要任意脚本/滤镜时是否改用 HTML 沙箱？",
+      "静态图、交互图、正文、表格、代码与 Quiz 是否合理混合，避免为了交互而交互？"
+    ]
+  },
+  "unsupported": [
+    "声明式 UI 在编辑模式目前仍显示 JSON 代码块，不渲染交互",
+    "声明式组件状态目前仅存于实例内存，不持久化，切模式/重新打开会重置",
+    "尚无声明式参数化专业组件（chip / pinout / register / waveform / state-machine / memory-layout 等）；需要时先用 svg 基础节点组合或 HTML 沙箱组件",
+    "声明式 SVG 不支持 script、滤镜（filter）、mask、pattern、marker、animate 等复杂特性；渐变/裁剪/符号只支持本地 svg-defs 受限定义，箭头用 svg-arrow、辅助网格用 svg-grid，复杂动画用 HTML 沙箱",
+    "逻辑时钟 clock 是基于 setInterval + performance.now 实测 elapsed 并使用 maxDelta 钳制的模拟时基，不是高精度硬件时钟；速度/暂停/单步只驱动逻辑状态，不等同于硬件计时或 CSS 过渡",
+    "尚无非声明式脚本/逻辑：所有逻辑只能使用受限表达式与数据操作、白名单动作（含 if/batch/clock）、repeat、timers 与派生状态组合",
+    "尚无专门的 state-machine / waveform / chart / memory-layout 参数化模板节点；可用对象字面量转移表 + pick + visibleWhen + timers 组合状态机，或用 SVG 基础节点 + repeat + derived 组合",
+    "尚无 Tree / Stepper / Timeline / Flashcards / Chart 等其他复合节点",
+    "尚无 Mermaid / WaveDrom / ECharts 围栏渲染（规划中）"
+  ],
+  "usageRules": [
+    "先设计教学表达再选实现：知识正文用普通 Markdown（标题/列表/表格/公式/代码/图片/引用），涉及结构、原理、波形、状态变化时必须配可视化，不要默认堆基础控件。",
+    "声明式 UI 现在支持 45 种节点：基础 UI、复合节点（tabs/accordion/table/quiz）、repeat 循环、12 种 SVG 绘图节点（svg / svg-rect / svg-circle / svg-ellipse / svg-line / svg-polyline / svg-polygon / svg-path / svg-text / svg-g / svg-arrow / svg-grid）以及 v0.13 的 7 种本地定义/复用节点（svg-defs / svg-linearGradient / svg-radialGradient / svg-stop / svg-clipPath / svg-symbol / svg-use）；svg 子节点也接受容器内别名 rect/circle/ellipse/line/polyline/polygon/path/text/g/arrow/grid；简单结构图、电路图、框图、坐标系/波形优先用声明式 svg 节点并绑定 state/表达式，支持坐标/尺寸/颜色/透明度/文字/旋转/动态 path 与 points/渐变/裁剪/符号复用/虚线流动与 visibleWhen。",
+    "能计算就不要预生成：电压/电流/功率/占空比/位运算/波形坐标等用 derived 派生状态或 { expr: \"...\" } 表达式动态计算；列表/历史/排序过滤用 append/concat/slice/removeAt/setAt/setProp/map/filter/sort/join/split/history（返回新值、容量受限、共享表达式预算）；重复结构（40 引脚、16 位寄存器、波形采样、LED 阵列）用 repeat 按 count 或 data 生成，在 {expr} 中用 index/item 局部变量；不要逐个抄几十个几乎相同的 JSON 节点或写有限档位映射表。",
+    "受限表达式只支持白名单运算/函数（见表达式清单），禁止任意 JS、eval、new Function、宿主访问；绑定对象 { state|expr, true?, false?, map?, prefix?, suffix?, digits? } 只能二选一；v0.13 统一绑定规则：min/max/step/disabled/尺寸/布局/选项值/文本等可绑定字段见节点文档，不支持绑定的字段（如 iconPosition、inputType、align、justify、options、name）会在校验期被明确拒绝，不要强行写绑定对象；表达式里字符串拼接用 +，数组/对象取值用下标/成员访问或 pick/keys/values/contains/len。",
+    "状态机/协议/任务调度可用对象字面量转移表 + derived + pick/setProp + 条件动作 when/if + batch 原子多状态更新 + clock 逻辑时钟/timers 表达；v0.13 动作支持 when 条件、if/then/else 分支、batch 批量（整批成功才提交，失败整批回滚）、clock（play/pause/toggle/step/reset）、状态路径（a.b、items[0].x）；连续模拟优先用顶层 clock + clock 动作 + 速度/暂停/单步/重置，而不是把 timers 当高精度硬件时钟；简单颜色/位置/透明度视觉过渡用 transition，虚线流动用 dashFlow（两者都是纯 CSS 动画，不推进逻辑时间）。",
+    "v0.13 图形交互：drag 兼容旧单轴 { state, axis:\"x\"|\"y\" }，新增轴 \"xy\" + { xState, yState, xMin/xMax/yMin/yMax/xStep/yStep, speed } 与 mode \"delta\"（默认，起点锚定相对位移）|\"absolute\"（写入指针 SVG 局部坐标）；坐标统一用 getScreenCTM 逆矩阵从浏览器坐标转到 SVG 局部坐标，缩放/平移后仍准确；svg.zoom 支持 anchor:\"center\"（默认）|\"pointer\"（指针锚点缩放，必须写 centerX/centerY 状态路径保存视图中心）；svg.pan { xState, yState, speed?, minX/maxX/minY/maxY? } 拖动背景平移 viewBox 中心，与 pointer zoom 组合时共享 centerX/centerY；事件/拖拽/缩放只修改 state，不执行任意代码。",
+    "声明式 svg 只支持白名单 svg-* 节点与属性，属性/范围/动作都严格校验：禁止 script、foreignObject、style、外部资源、任意事件属性与任意 JS；v0.13 新增本地定义：必须放在 svg-defs 内——svg-linearGradient（x1/y1/x2/y2 + 1–20 个 svg-stop）/svg-radialGradient/svg-clipPath/svg-symbol；通过 fill/stroke:\"url(#id)\"、clipPath:\"url(#id)\"、svg-use.ref:\"#id\" 引用本地 id（字母开头、≤64、同组件唯一），禁止外部 url/滤镜/mask/pattern；定义内节点不直接渲染交互，事件/拖拽写在 svg-use 或普通图形上；符号内不允许 svg-use/svg-defs 递归；dashFlow 仅用于可绘制图形/箭头。不支持参数化专业组件（chip/register/waveform 等），复杂静态插图可画成 assets/*.svg 用 Markdown 图片引用，复杂动态仿真用本地 HTML 沙箱组件。",
+    "动态电路、电平/时序/协议、状态切换：简单场景优先用声明式 svg + state/表达式绑定 + repeat + derived/数据操作 + clock 或 timers/tick + transition/dashFlow + 图形 onClick/onHover/drag/zoom/pan；需要 Canvas 动画/算法仿真时用本地 HTML 沙箱组件：提供完整 components/<id>/manifest.json + index.html，用内联 SVG/Canvas + 原生 JS 实现，并让按钮/开关/滑块直接改变图形（线路/开关/颜色/波形/数值）。",
+    "所有按钮/开关/滑块/选择器必须绑定 state、动作或 JS 事件，不要放无功能的装饰按钮；图形应标注信号、电压、单位、方向和状态。",
+    "节点、字段、svg-* 子节点名、图标名、组件名必须来自本清单与 icons 文件，不要编造不存在的节点（如 waveform / bitfield / chip）；不确定就查本文件或直接说明不支持。",
+    "避免触发资源预算：嵌套 repeat 的实际渲染节点总数不要超过 2500（会截断并报 RENDER_NODE_BUDGET_EXCEEDED）；表达式计算保持简洁，每次事件派发动作不超过 128 个、复合动作（if/batch/clock/tick）递归深度 ≤4；数据函数容量数组 ≤500 项、对象 ≤60 键、字符串 ≤4000、history ≤200；组件出错时按错误卡/诊断里的 kind、code、path、property 修复，不要把失败表达式当作会写入 state；batch 任一子动作失败会整批回滚。",
+    "普通文字、表格、公式、声明式 svg、assets/*.svg 与 HTML 沙箱交互组件合理混合，避免为了交互而交互；生成后按“教学笔记可视化规范”逐项自检。"
+  ]
+}
